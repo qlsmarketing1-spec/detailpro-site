@@ -7,11 +7,11 @@ import CompanyShowcase from '@/components/companies/CompanyShowcase';
 export const metadata: Metadata = {
   title: 'Companies',
   description:
-    'The owner-operated local service businesses Service Pro builds alongside: Shine Squad, Reset Auto Detailing, Spotless Detailing, Gallatin Shrimp Co., and Velocity Car Detailing.',
+    'The owner-operated local service businesses Service Pro builds alongside: Shine Squad, Reset Auto Detailing, Gallatin Shrimp Co., and Velocity Car Detailing.',
   alternates: { canonical: 'https://www.detailpro.tech/companies' },
   openGraph: {
     title: 'Companies | Service Pro',
-    description: 'The owner-operated local service businesses Service Pro builds alongside: Shine Squad, Reset Auto Detailing, Spotless Detailing, Gallatin Shrimp Co., and Velocity Car Detailing.',
+    description: 'The owner-operated local service businesses Service Pro builds alongside: Shine Squad, Reset Auto Detailing, Gallatin Shrimp Co., and Velocity Car Detailing.',
     url: 'https://www.detailpro.tech/companies',
     images: ['/og/companies.jpg'],
   },
@@ -62,29 +62,6 @@ const COMPANIES = [
       alt: 'A freshly detailed black BMW X3 with a mirror finish in a residential driveway',
       width: 796,
       height: 957,
-      focal: '50% 55%',
-    },
-  },
-  {
-    label: 'Spotless Detailing — car detailing',
-    logo: {
-      src: '/images/clients/spotless-detailing/spotless-detailing-logo.webp',
-      alt: 'Spotless Detailing logo',
-      width: 610,
-      height: 443,
-    },
-    hero: {
-      src: '/images/clients/spotless-detailing/spotless-detailing-bmw-suv-foam-wash-driveway.webp',
-      alt: 'A foam-covered BMW SUV mid-wash in a residential driveway, with traffic cones marking the work area',
-      width: 1200,
-      height: 800,
-      focal: '45% 55%',
-    },
-    portrait: {
-      src: '/images/clients/spotless-detailing/spotless-detailing-foam-covered-wheel-closeup.webp',
-      alt: 'Close-up of a foam-covered wheel and fender on a freshly washed vehicle',
-      width: 850,
-      height: 1115,
       focal: '50% 55%',
     },
   },

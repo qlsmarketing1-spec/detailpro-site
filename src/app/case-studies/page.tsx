@@ -82,15 +82,6 @@ const PORTFOLIO = [
     h: 678,
     pos: '42% 45%',
   },
-  {
-    name: 'Spotless Detailing',
-    line: 'Car detailing',
-    img: '/images/clients/spotless-detailing/spotless-detailing-bmw-suv-foam-wash-driveway.webp',
-    alt: 'A foam-covered BMW SUV mid-wash in a residential driveway, with traffic cones marking the work area',
-    w: 1200,
-    h: 800,
-    pos: '45% 55%',
-  },
 ];
 
 export default function CaseStudiesPage() {
@@ -342,7 +333,7 @@ export default function CaseStudiesPage() {
               </Link>
             </Reveal>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {PORTFOLIO.map((c, i) => (
                 <Reveal key={c.name} delay={i * 80}>
                   <Link href="/companies" className="group block">
@@ -351,7 +342,7 @@ export default function CaseStudiesPage() {
                         src={c.img}
                         alt={c.alt}
                         fill
-                        sizes="(max-width: 768px) 100vw, 33vw"
+                        sizes="(max-width: 768px) 100vw, 50vw"
                         className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                         style={{ objectPosition: c.pos }}
                       />

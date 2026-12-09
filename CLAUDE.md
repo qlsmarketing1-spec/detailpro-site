@@ -23,7 +23,7 @@
 ### 4. Place in the right folder (`public/images/`)
 | Folder | Use |
 |---|---|
-| `clients/<client-slug>/` | client work, photos, and logos (Reset, Spotless, Shine Squad, …) |
+| `clients/<client-slug>/` | client work, photos, and logos (Reset, Shine Squad, Velocity, …) |
 | `team/` | founder and team photos |
 | `services/` | industry/service photography (detailing, roofing, HVAC, …) |
 | `software/` | CRM/app screenshots |
