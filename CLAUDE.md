@@ -1,4 +1,4 @@
-# ServicePro site: standing instructions
+# Service Foundry site (formerly ServicePro): standing instructions
 
 ## Image Intake SOP (run automatically, never wait to be asked)
 
@@ -17,7 +17,7 @@
 
 ### 3. Rename
 - lowercase kebab-case, descriptive, keyword-relevant: `<subject>-<detail>-<context>.webp`
-  (e.g. `reset-auto-detailing-bmw-foam-wash.webp`, `crm-fleet-pipeline-dashboard.webp`).
+  (e.g. `reset-auto-detailing-bmw-foam-wash.webp`, `service-foundry-crm-fleet-pipeline.webp`).
 - Never keep camera IDs, spaces, `IMG_`, UUIDs, or "ChatGPT Image" names.
 
 ### 4. Place in the right folder (`public/images/`)
@@ -27,7 +27,7 @@
 | `team/` | founder and team photos |
 | `services/` | industry/service photography (detailing, roofing, HVAC, …) |
 | `software/` | CRM/app screenshots |
-| `logos/` | ServicePro brand marks |
+| `logos/` | Service Foundry brand marks |
 | `heroes/` | full-width hero/background images |
 | `blog/` | blog article images |
 | `misc/` | anything else |

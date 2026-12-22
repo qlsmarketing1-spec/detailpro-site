@@ -70,11 +70,11 @@ export default function MechanismSection() {
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 xl:gap-20 items-center">
         {/* Text */}
         <Reveal>
-          <p className="text-[#5e25fa] font-semibold uppercase tracking-widest text-sm mb-4">How It Works</p>
-          <h2 className="font-serif text-3xl md:text-4xl xl:text-[44px] font-medium text-[#050119] leading-[1.15] tracking-tight mb-6">
+          <p className="text-[#3867c8] font-semibold uppercase tracking-widest text-sm mb-4">How It Works</p>
+          <h2 className="font-serif text-3xl md:text-4xl xl:text-[44px] font-medium text-[#0f172a] leading-[1.15] tracking-tight mb-6">
             This isn&apos;t a diagram. It&apos;s what happens automatically.
           </h2>
-          <p className="text-[#6b6b76] text-lg leading-relaxed max-w-lg">
+          <p className="text-[#64748b] text-lg leading-relaxed max-w-lg">
             No one on your team touches any of this. A lead comes in, the system responds,
             books the job, and follows up months later — every time, whether you&apos;re on
             the tools or on a beach.
@@ -83,12 +83,12 @@ export default function MechanismSection() {
 
         {/* Live feed card */}
         <Reveal delay={120} className="relative">
-          <div className="absolute -inset-3 bg-gradient-to-br from-[#5e25fa]/15 via-[#280aa5]/5 to-transparent rounded-[2rem] blur-xl" />
+          <div className="absolute -inset-3 bg-gradient-to-br from-[#6495ed]/15 via-[#3867c8]/5 to-transparent rounded-[2rem] blur-xl" />
           <div className="relative bg-white border border-black/10 rounded-[2rem] shadow-xl shadow-black/5 p-6 md:p-8">
             {/* Header */}
             <div className="flex items-center gap-2 mb-8">
               <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse-dot" />
-              <span className="text-[#050119] text-xs font-semibold uppercase tracking-widest">Live Activity</span>
+              <span className="text-[#0f172a] text-xs font-semibold uppercase tracking-widest">Live Activity</span>
             </div>
 
             {/* Feed */}
@@ -101,15 +101,15 @@ export default function MechanismSection() {
                     className="relative flex items-start gap-4 animate-feed-in"
                     style={{ animationDelay: `${i * 0.12}s` }}
                   >
-                    <div className="relative z-10 w-10 h-10 flex-shrink-0 rounded-full bg-[#5e25fa] text-white flex items-center justify-center shadow-[0_0_0_4px_white]">
+                    <div className="relative z-10 w-10 h-10 flex-shrink-0 rounded-full bg-[#3867c8] text-white flex items-center justify-center shadow-[0_0_0_4px_white]">
                       {item.icon}
                     </div>
                     <div className="flex-1 min-w-0 flex items-start justify-between gap-3 pt-1.5">
                       <div>
-                        <p className="text-[#050119] font-semibold text-sm">{item.label}</p>
-                        <p className="text-[#6b6b76] text-xs mt-0.5">{item.detail}</p>
+                        <p className="text-[#0f172a] font-semibold text-sm">{item.label}</p>
+                        <p className="text-[#64748b] text-xs mt-0.5">{item.detail}</p>
                       </div>
-                      <span className="flex-shrink-0 text-[#5e25fa] text-xs font-semibold bg-[#5e25fa]/8 rounded-full px-2.5 py-1">
+                      <span className="flex-shrink-0 text-[#3867c8] text-xs font-semibold bg-[#3867c8]/8 rounded-full px-2.5 py-1">
                         {item.time}
                       </span>
                     </div>
@@ -126,8 +126,8 @@ export default function MechanismSection() {
                 { value: '100%', label: 'Missed calls recovered' },
               ].map((stat) => (
                 <div key={stat.label} className="text-center">
-                  <p className="text-[#050119] font-bold text-lg md:text-xl">{stat.value}</p>
-                  <p className="text-[#6b6b76] text-[11px] md:text-xs leading-snug mt-0.5">{stat.label}</p>
+                  <p className="text-[#0f172a] font-bold text-lg md:text-xl">{stat.value}</p>
+                  <p className="text-[#64748b] text-[11px] md:text-xs leading-snug mt-0.5">{stat.label}</p>
                 </div>
               ))}
             </div>

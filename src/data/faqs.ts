@@ -1,6 +1,6 @@
 export type Faq = { question: string; answer: string };
 
-/** Answers follow the Service Pro Copywriting Bible objection bank. No guarantees, no equity, no unapproved stats. */
+/** Answers follow the Service Pro Copywriting Bible (Service_Pro_Copywriting_Bible.md) objection bank. No guarantees, no equity, no unapproved stats. */
 export const HOME_FAQS: Faq[] = [
   {
     question: 'What do I actually get?',
@@ -30,7 +30,7 @@ export const HOME_FAQS: Faq[] = [
   {
     question: 'Why not just buy a franchise?',
     answer:
-      'A franchise can cost six figures to start, and you give up your independence. With Service Pro you get comparable infrastructure, keep your own brand, and own 100% of the business.',
+      'A franchise can cost six figures to start, and you give up your independence. With Service Foundry you get comparable infrastructure, keep your own brand, and own 100% of the business.',
   },
   {
     question: 'I’m not a tech person. Can I do this?',
@@ -50,7 +50,7 @@ export const HOME_FAQS: Faq[] = [
   {
     question: 'Why should I trust a new company?',
     answer:
-      'Service Pro was started by Brady Schlapkohl, who built one of the largest detailing companies in Minneapolis within a year by applying modern systems to an old-fashioned industry. Brady has also built an online platform with more than 4,000 followers, teaching local service business owners how to scale completely free. We take one partner per trade in each market, and only owners we believe will succeed.',
+      'Service Foundry was started by Brady Schlapkohl, who built one of the largest detailing companies in Minneapolis within a year by applying modern systems to an old-fashioned industry. Brady has also built an online platform with more than 4,000 followers, teaching local service business owners how to scale completely free. We take one partner per trade in each market, and only owners we believe will succeed.',
   },
 ];
 
@@ -64,6 +64,48 @@ export const APPLY_FAQS: Faq[] = [
   ...HOME_FAQS.filter((f) =>
     ['Do you take equity?', 'How does the revenue share work?', 'What do I actually get?', 'What if it doesn’t work?'].includes(f.question),
   ),
+];
+
+/**
+ * Homepage v2 (vision-only) FAQs. Used by the homepage FAQ section and its FAQPage JSON-LD.
+ * Kept separate from HOME_FAQS so /apply (APPLY_FAQS) and /system keep their detailed answers.
+ * No pricing, no revenue share, no money figures (owner decisions, 2026-12-09).
+ */
+export const HOME_VISION_FAQS: Faq[] = [
+  {
+    question: 'What is Service Foundry?',
+    answer:
+      'A selective partner that builds the next generation of local service businesses. We build and run the whole system behind a business: ads, every call answered, jobs booked, follow-up, and the guidance to run it. What YC did for startups, we’re doing for local service businesses. It’s for any local service business, from detailing and roofing to HVAC and landscaping, whether you’re starting out or already running.',
+  },
+  {
+    question: 'Is this an agency, a course, or a franchise?',
+    answer:
+      'No. Courses teach you what to do and leave you alone. Agencies send leads. CRMs sell software. We build the whole system with you and run it after launch. You keep your own brand and your independence.',
+  },
+  {
+    question: 'Do you take equity?',
+    answer: 'No. You keep 100% of your business, your brand, and every decision. We take no equity, ever.',
+  },
+  {
+    question: 'Why are you so selective?',
+    answer:
+      'We bring real resources from day one, so we only take owners we believe will succeed. We take one partner per trade in each market.',
+  },
+  {
+    question: 'Why should I trust a new company?',
+    answer:
+      'Service Foundry was started by Brady Schlapkohl, who built one of the largest detailing companies in Minneapolis within a year by applying modern systems to an old-fashioned industry. He also runs a free online platform that teaches local service owners how to scale.',
+  },
+  {
+    question: 'What if it doesn’t work?',
+    answer:
+      'We don’t offer a guarantee, and we won’t pretend to. We only take owners we believe will succeed, and if we don’t think it’s a fit, we’ll tell you.',
+  },
+  {
+    question: 'What happens after I apply?',
+    answer:
+      'A real person reads your application. If it looks like a fit, we talk through your business and where to start. If it isn’t a fit, we’ll tell you.',
+  },
 ];
 
 export function faqJsonLd(faqs: Faq[]) {

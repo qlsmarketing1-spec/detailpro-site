@@ -6,8 +6,8 @@ export default function FAQSection() {
     <section className="py-24 px-6 bg-white">
       <div className="max-w-3xl mx-auto">
         <div className="text-center mb-16">
-          <p className="text-[#5e25fa] font-semibold uppercase tracking-widest text-sm mb-4">FAQ</p>
-          <h2 className="text-4xl md:text-5xl font-black text-[#050119]">
+          <p className="text-[#3867c8] font-semibold uppercase tracking-widest text-sm mb-4">FAQ</p>
+          <h2 className="text-4xl md:text-5xl font-black text-[#0f172a]">
             Owners ask us&hellip;
           </h2>
         </div>

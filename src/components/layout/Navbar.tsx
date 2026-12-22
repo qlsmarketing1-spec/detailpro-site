@@ -2,7 +2,18 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { openCalendly } from '@/lib/calendly';
+
+const NAV_LINKS = [
+  { label: 'Accelerator', href: '/accelerator' },
+  { label: 'Results', href: '/case-studies' },
+  { label: 'Industries', href: '/industries' },
+  { label: 'Technology', href: '/technology' },
+  { label: 'Company', href: '/about' },
+];
+/** Desktop: three links left of the centred logo; two links plus the Apply button on the right, for symmetry. */
+const LEFT = NAV_LINKS.slice(0, 3);
+const RIGHT = NAV_LINKS.slice(3);
+const DESKTOP_LINK = 'text-[#0f172a] hover:text-[#3867c8] transition-colors text-sm font-medium';
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -10,33 +21,33 @@ export default function Navbar() {
   return (
     <nav className="sticky top-0 z-50 bg-white border-b border-black/5">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative flex items-center justify-center h-16">
-        {/* Desktop: links + logo as one centered cluster */}
-        <div className="hidden md:flex items-center gap-8">
-          <div className="flex items-center gap-6">
-            <Link href="/about" className="text-[#050119] hover:text-[#5e25fa] transition-colors text-sm font-medium">
-              About
-            </Link>
-            <Link href="/companies" className="text-[#050119] hover:text-[#5e25fa] transition-colors text-sm font-medium">
-              Companies
-            </Link>
+        {/* Desktop: equal side columns keep the logo exactly centred */}
+        <div className="hidden md:grid grid-cols-[1fr_auto_1fr] items-center gap-8 w-full">
+          <div className="flex items-center justify-end gap-6">
+            {LEFT.map((l) => (
+              <Link key={l.href} href={l.href} className={DESKTOP_LINK}>{l.label}</Link>
+            ))}
           </div>
 
           <Link href="/" className="flex items-center">
             <Image
-              src="/images/logos/service-pro-icon.webp"
-              alt="ServicePro Logo"
-              width={53}
+              src="/images/logos/service-foundry-icon.webp"
+              alt="Service Foundry"
+              width={63}
               height={40}
               priority
             />
           </Link>
 
-          <div className="flex items-center gap-6">
-            <Link href="/system" className="text-[#050119] hover:text-[#5e25fa] transition-colors text-sm font-medium">
-              System
-            </Link>
-            <Link href="/blog" className="text-[#050119] hover:text-[#5e25fa] transition-colors text-sm font-medium">
-              Resources
+          <div className="flex items-center justify-start gap-6">
+            {RIGHT.map((l) => (
+              <Link key={l.href} href={l.href} className={DESKTOP_LINK}>{l.label}</Link>
+            ))}
+            <Link
+              href="/apply"
+              className="bg-[#3867c8] text-white font-semibold px-4 py-2 rounded-full text-sm hover:bg-[#2c52a4] transition-colors"
+            >
+              Apply
             </Link>
           </div>
         </div>
@@ -44,25 +55,18 @@ export default function Navbar() {
         {/* Mobile: just the logo, centered */}
         <Link href="/" className="md:hidden flex items-center" onClick={() => setMobileOpen(false)}>
           <Image
-            src="/images/logos/service-pro-icon.webp"
-            alt="ServicePro Logo"
-            width={53}
+            src="/images/logos/service-foundry-icon.webp"
+            alt="Service Foundry"
+            width={63}
             height={40}
             priority
           />
         </Link>
 
-        {/* Right: CTA (desktop) / hamburger (mobile) — pinned to the edge */}
-        <div className="absolute right-4 sm:right-6 lg:right-8 top-1/2 -translate-y-1/2 flex items-center">
+        {/* Right: hamburger (mobile only), pinned to the edge */}
+        <div className="md:hidden absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 flex items-center">
           <button
-            onClick={() => openCalendly()}
-            className="hidden md:inline-flex bg-[#5e25fa] text-white font-semibold px-4 py-2 rounded-full text-sm hover:bg-[#4a1db8] transition-colors"
-          >
-            Book a Strategy Call
-          </button>
-
-          <button
-            className="md:hidden text-[#050119] p-1"
+            className="md:hidden text-[#0f172a] p-1"
             onClick={() => setMobileOpen((v) => !v)}
             aria-label="Toggle menu"
           >
@@ -82,41 +86,24 @@ export default function Navbar() {
       {/* Mobile menu */}
       {mobileOpen && (
         <div className="md:hidden bg-white border-b border-black/10 px-4 py-4 flex flex-col gap-1">
-          <Link
-            href="/about"
-            onClick={() => setMobileOpen(false)}
-            className="px-3 py-2.5 text-[#050119] text-sm font-medium hover:bg-black/5 rounded-xl transition-colors"
-          >
-            About
-          </Link>
-          <Link
-            href="/companies"
-            onClick={() => setMobileOpen(false)}
-            className="px-3 py-2.5 text-[#050119] text-sm font-medium hover:bg-black/5 rounded-xl transition-colors"
-          >
-            Companies
-          </Link>
-          <Link
-            href="/system"
-            onClick={() => setMobileOpen(false)}
-            className="px-3 py-2.5 text-[#050119] text-sm font-medium hover:bg-black/5 rounded-xl transition-colors"
-          >
-            System
-          </Link>
-          <Link
-            href="/blog"
-            onClick={() => setMobileOpen(false)}
-            className="px-3 py-2.5 text-[#050119] text-sm font-medium hover:bg-black/5 rounded-xl transition-colors"
-          >
-            Resources
-          </Link>
+          {NAV_LINKS.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              onClick={() => setMobileOpen(false)}
+              className="px-3 py-2.5 text-[#0f172a] text-sm font-medium hover:bg-black/5 rounded-xl transition-colors"
+            >
+              {l.label}
+            </Link>
+          ))}
           <div className="border-t border-black/10 my-2" />
-          <button
-            onClick={() => { setMobileOpen(false); openCalendly(); }}
-            className="bg-[#5e25fa] text-white font-semibold px-4 py-2.5 rounded-full text-sm hover:bg-[#4a1db8] transition-colors"
+          <Link
+            href="/apply"
+            onClick={() => setMobileOpen(false)}
+            className="bg-[#3867c8] text-white text-center font-semibold px-4 py-2.5 rounded-full text-sm hover:bg-[#2c52a4] transition-colors"
           >
-            Book a Strategy Call
-          </button>
+            Apply
+          </Link>
         </div>
       )}
     </nav>

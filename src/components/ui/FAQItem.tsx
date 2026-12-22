@@ -17,11 +17,11 @@ export default function FAQItem({ question, answer, theme = 'dark' }: FAQItemPro
         className={`w-full flex items-center justify-between p-6 text-left transition-colors ${isLight ? 'hover:bg-black/5' : 'hover:bg-white/5'}`}
         onClick={() => setOpen(!open)}
       >
-        <span className={`font-semibold pr-4 ${isLight ? 'text-[#050119]' : 'text-[#e7e6ee]'}`}>{question}</span>
-        <span className={`text-[#5e25fa] text-2xl font-light flex-shrink-0 transition-transform duration-200 ${open ? 'rotate-45' : ''}`}>+</span>
+        <span className={`font-semibold pr-4 ${isLight ? 'text-[#0f172a]' : 'text-[#eef4ff]'}`}>{question}</span>
+        <span className={`text-[#3867c8] text-2xl font-light flex-shrink-0 transition-transform duration-200 ${open ? 'rotate-45' : ''}`}>+</span>
       </button>
       {open && (
-        <div className={`px-6 pb-6 leading-relaxed ${isLight ? 'text-[#6b6b76]' : 'text-[#a3a3a3]'}`}>
+        <div className={`px-6 pb-6 leading-relaxed ${isLight ? 'text-[#64748b]' : 'text-[#a3a3a3]'}`}>
           {answer}
         </div>
       )}

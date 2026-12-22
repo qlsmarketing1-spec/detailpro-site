@@ -60,7 +60,7 @@ export default function MiniLeadForm({
   return (
     <div>
       {headline && (
-        <p className="text-[#e7e6ee]/70 text-sm mb-3">{headline}</p>
+        <p className="text-[#eef4ff]/70 text-sm mb-3">{headline}</p>
       )}
       <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2">
         {showName && (
@@ -69,7 +69,7 @@ export default function MiniLeadForm({
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="First name"
-            className="flex-1 bg-white/5 border border-white/10 rounded-full px-4 py-2.5 text-sm text-[#e7e6ee] placeholder:text-[#a3a3a3] focus:outline-none focus:border-[#5e25fa]/60"
+            className="flex-1 bg-white/5 border border-white/10 rounded-full px-4 py-2.5 text-sm text-[#eef4ff] placeholder:text-[#a3a3a3] focus:outline-none focus:border-[#3867c8]/60"
           />
         )}
         <input
@@ -78,12 +78,12 @@ export default function MiniLeadForm({
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Your best email"
-          className="flex-1 bg-white/5 border border-white/10 rounded-full px-4 py-2.5 text-sm text-[#e7e6ee] placeholder:text-[#a3a3a3] focus:outline-none focus:border-[#5e25fa]/60"
+          className="flex-1 bg-white/5 border border-white/10 rounded-full px-4 py-2.5 text-sm text-[#eef4ff] placeholder:text-[#a3a3a3] focus:outline-none focus:border-[#3867c8]/60"
         />
         <button
           type="submit"
           disabled={formState === 'loading'}
-          className="bg-[#5e25fa] hover:bg-[#4d1fe0] disabled:opacity-60 text-white font-semibold text-sm px-5 py-2.5 rounded-full transition-colors whitespace-nowrap"
+          className="bg-[#3867c8] hover:bg-[#2c52a4] disabled:opacity-60 text-white font-semibold text-sm px-5 py-2.5 rounded-full transition-colors whitespace-nowrap"
         >
           {formState === 'loading' ? 'Sending...' : buttonText}
         </button>

@@ -1,0 +1,577 @@
+/* ==========================================================================
+   HOMEPAGE V3 (mission page), scoped styles. Every selector starts with .hv3.
+   Default styles are the STATIC, COMPLETE layout (no JS, reduced motion).
+   Scroll choreography lives under .hv3[data-motion], set by MotionRoot, and is
+   driven by one --p (0..1) per section from useSectionProgress.
+   Only transform, opacity (and grid tracks on pointer) animate.
+   ========================================================================== */
+
+.hv3 {
+  --hv3-cornflower: #6495ed;
+  --hv3-signal: #3867c8;
+  --hv3-deep: #2c52a4;
+  --hv3-midnight: #0f172a;
+  --hv3-ice: #eef4ff;
+  --hv3-slate: #64748b;
+  --hv3-slate-on-ice: #556377; /* slate, one step darker, so small text clears 4.5:1 on ice (#64748b is 4.31:1) */
+  --hv3-slate-on-dark: #94a3b8; /* slate, one step lighter, so small text clears 4.5:1 on midnight */
+  --hv3-serif: var(--font-newsreader), 'Newsreader', Georgia, serif;
+  --hv3-sans: var(--font-ibm-plex-sans), 'IBM Plex Sans', system-ui, sans-serif;
+  --hv3-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --nav: 64px;
+  --stage: calc(100svh - var(--nav));
+  --gutter: clamp(20px, 4vw, 48px);
+  --edge: max(var(--gutter), calc((100% - 1240px) / 2));
+  font-family: var(--hv3-sans);
+  background: var(--hv3-midnight);
+  color: var(--hv3-midnight);
+}
+
+.hv3-wrap {
+  width: min(1240px, calc(100% - 2 * var(--gutter)));
+  margin-inline: auto;
+}
+
+.hv3 .hv3-hero,
+.hv3 .hv3-how,
+.hv3 .hv3-why,
+.hv3 .hv3-who,
+.hv3 .hv3-founder,
+.hv3 .hv3-rail,
+.hv3 .hv3-apply { --p: 0; }
+
+/* ---------- Buttons ---------- */
+.hv3-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 28px;
+  border-radius: 10px;
+  font-family: var(--hv3-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 120ms ease;
+}
+.hv3-btn:active { transform: scale(0.97); }
+.hv3-btn--solid { background: var(--hv3-signal); color: #fff; border: 1.5px solid var(--hv3-signal); }
+.hv3-btn--solid:hover { background: var(--hv3-deep); border-color: var(--hv3-deep); }
+.hv3-btn--ghost { background: transparent; color: #fff; border: 1.5px solid rgba(238, 244, 255, 0.72); }
+.hv3-btn--ghost:hover { background: rgba(238, 244, 255, 0.1); border-color: #fff; }
+.hv3-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 7px rgba(15, 23, 42, 0.85); }
+
+.hv3-q {
+  font-family: var(--hv3-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  color: var(--hv3-slate-on-ice);
+  margin: 0 0 20px;
+}
+
+/* ==========================================================================
+   1. HERO: background / headline / crew cutout / ground
+   ========================================================================== */
+.hv3-hero { position: relative; background: var(--hv3-midnight); }
+.hv3-hero__stage {
+  /* Wide contractor photo (1832x859): sized by height, capped so it never runs wider than 92vw. */
+  --crew-h: min(calc(var(--stage) * 0.64), calc(92vw * 859 / 1832));
+  position: relative;
+  height: var(--stage);
+  min-height: 560px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.hv3-hero__bg { position: absolute; inset: -4% 0 -4% 0; z-index: 0; }
+.hv3-hero__bg img { object-fit: cover; }
+.hv3-hero__h {
+  position: absolute;
+  z-index: 1;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: calc(var(--crew-h) + 4px);
+  max-width: 15em;
+  margin: 0 auto;
+  font-family: var(--hv3-serif);
+  font-weight: 500;
+  font-size: clamp(2.75rem, min(5.4vw, 9svh), 5.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-align: center;
+  text-wrap: balance;
+  color: #fff;
+}
+.hv3-hero__crew {
+  position: absolute;
+  z-index: 2;
+  bottom: 0;
+  left: 50%;
+  height: var(--crew-h);
+  aspect-ratio: 1832 / 859;
+  transform: translateX(-50%);
+  transform-origin: 50% 100%;
+  /* The photo's own alpha feathers the sides and bottom; this softens the opaque top edge into the background. */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 7%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 7%);
+}
+.hv3-hero__crew img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 52% 50%; }
+.hv3-hero__ground {
+  position: absolute;
+  z-index: 3;
+  inset: auto 0 0 0;
+  height: 22%;
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.9) 0%, rgba(15, 23, 42, 0.5) 45%, rgba(15, 23, 42, 0) 100%);
+  pointer-events: none;
+}
+.hv3-hero__ctas {
+  position: absolute;
+  z-index: 4;
+  left: var(--edge);
+  bottom: clamp(24px, 5svh, 48px);
+  display: flex;
+  gap: 12px;
+}
+
+@media (max-width: 767px) {
+  /* Phones: crop the wide photo to a near-square box centred on the contractor, sitting above the stacked CTAs. */
+  .hv3-hero__stage { --crew-h: 100vw; --cta-h: 134px; min-height: 640px; }
+  .hv3-hero__crew {
+    width: 100vw;
+    aspect-ratio: auto;
+    bottom: calc(var(--cta-h) + 12px);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 84%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 84%, transparent 100%);
+  }
+  .hv3-hero__h {
+    font-size: 2.4rem;
+    line-height: 1.06;
+    bottom: calc(var(--crew-h) + var(--cta-h) + 20px);
+  }
+  .hv3-hero__ctas {
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: 20px;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .hv3-hero__ctas .hv3-btn { width: 100%; min-height: 52px; }
+}
+
+/* ==========================================================================
+   2. HOW: quiet, ice, not pinned
+   ========================================================================== */
+.hv3-how {
+  background: var(--hv3-ice);
+  color: var(--hv3-midnight);
+  padding-block: clamp(112px, 18vh, 200px);
+  display: flex;
+  align-items: center;
+}
+.hv3-how__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+  gap: clamp(48px, 8vw, 128px);
+  align-items: center;
+}
+.hv3-how__line {
+  margin: 0;
+  max-width: 22ch;
+  font-family: var(--hv3-serif);
+  font-weight: 400;
+  font-size: clamp(2.25rem, 4vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--hv3-midnight);
+}
+.hv3-how__l { display: block; }
+.hv3-blocks {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+.hv3-block {
+  display: block;
+  height: clamp(32px, 3.4vw, 46px);
+  border-radius: 8px;
+}
+@media (max-width: 899px) {
+  .hv3-how__grid { grid-template-columns: minmax(0, 1fr); gap: 56px; }
+  .hv3-blocks { max-width: 440px; }
+  .hv3-block { height: 34px; }
+}
+
+/* ==========================================================================
+   3. WHY: the peak. Pinned sentence, then the stalled-bar chart.
+   ========================================================================== */
+.hv3-why {
+  background: var(--hv3-midnight);
+  color: #fff;
+}
+.hv3-why__stage { padding-block: clamp(112px, 16vh, 180px); }
+.hv3-why__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(48px, 6vw, 96px);
+  align-items: center;
+}
+.hv3-why__q { color: var(--hv3-cornflower); }
+.hv3-why__sentence {
+  margin: 0;
+  font-family: var(--hv3-serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+.hv3-why__l { display: block; }
+
+.hv3-chart { --v: 5; margin: 0; }
+.hv3-chart__plot { position: relative; padding-bottom: 36px; }
+.hv3-chart__grid { position: absolute; inset: 0; pointer-events: none; }
+.hv3-chart__grid::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 28px;
+  width: 1px;
+  background: rgba(238, 244, 255, 0.28);
+}
+.hv3-chart__tick {
+  position: absolute;
+  top: 0;
+  bottom: 28px;
+  left: calc(var(--t) * 20%);
+  width: 1px;
+  background: rgba(238, 244, 255, 0.09);
+}
+.hv3-chart__ticklabel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  transform: translateX(-50%);
+  font-size: 0.8125rem;
+  color: var(--hv3-slate-on-dark);
+  white-space: nowrap;
+}
+.hv3-chart__row { position: relative; }
+.hv3-chart__row + .hv3-chart__row { margin-top: 32px; }
+.hv3-chart__labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+.hv3-chart__row--owner .hv3-chart__labels { width: 50%; }
+.hv3-chart__name { font-weight: 500; color: #e2e8f0; }
+.hv3-chart__value { font-weight: 600; white-space: nowrap; }
+.hv3-chart__row--owner .hv3-chart__value { color: #cbd5e1; }
+.hv3-chart__row--sys .hv3-chart__value { color: var(--hv3-cornflower); }
+.hv3-chart__track {
+  position: relative;
+  height: clamp(28px, 3vw, 40px);
+  background: rgba(238, 244, 255, 0.04);
+}
+.hv3-chart__solid,
+.hv3-chart__band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  transform-origin: 0 50%;
+}
+.hv3-chart__solid { left: 0; width: 100%; }
+.hv3-chart__row--owner .hv3-chart__solid { background: var(--hv3-slate); transform: scaleX(calc(min(var(--v), 1.5) / 5)); }
+.hv3-chart__row--owner .hv3-chart__band { left: 30%; width: 20%; background: rgba(100, 116, 139, 0.4); transform: scaleX(clamp(0, var(--v) - 1.5, 1)); }
+.hv3-chart__row--sys .hv3-chart__solid { background: var(--hv3-signal); transform: scaleX(calc(min(var(--v), 3.5) / 5)); }
+.hv3-chart__row--sys .hv3-chart__band { left: 70%; width: 30%; background: rgba(100, 149, 237, 0.42); transform: scaleX(clamp(0, (var(--v) - 3.5) / 1.5, 1)); }
+.hv3-chart__cap {
+  margin-top: 20px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--hv3-slate-on-dark);
+}
+
+@media (max-width: 899px) {
+  .hv3-why__grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+}
+
+/* ==========================================================================
+   4. WHO: two photo panels, the hovered side widens
+   ========================================================================== */
+.hv3-who {
+  display: grid;
+  grid-template-columns: 50fr 50fr;
+  background: var(--hv3-midnight);
+  transition: grid-template-columns 560ms var(--hv3-ease);
+}
+.hv3-panel {
+  position: relative;
+  height: var(--stage);
+  min-height: 560px;
+  overflow: hidden;
+  color: #fff;
+}
+.hv3-panel__img { object-fit: cover; transition: transform 700ms var(--hv3-ease); }
+@media (hover: hover) {
+  .hv3-panel:hover .hv3-panel__img { transform: scale(1.03); }
+}
+.hv3-panel__scrim {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 58%;
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.9) 0%, rgba(15, 23, 42, 0.62) 40%, rgba(15, 23, 42, 0) 100%);
+}
+.hv3-panel__body {
+  position: absolute;
+  left: clamp(24px, 4vw, 56px);
+  right: 24px;
+  bottom: clamp(32px, 7svh, 72px);
+}
+.hv3-panel__who {
+  margin: 0 0 8px;
+  font-family: var(--hv3-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  color: #dbe4f3;
+}
+.hv3-panel__line {
+  margin: 0 0 28px;
+  font-family: var(--hv3-serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+@media (min-width: 768px) and (hover: hover) {
+  .hv3-who:has(.hv3-panel--established:hover) { grid-template-columns: 62fr 38fr; }
+  .hv3-who:has(.hv3-panel--newer:hover) { grid-template-columns: 38fr 62fr; }
+}
+@media (min-width: 768px) {
+  .hv3-who:has(.hv3-panel--established:focus-within) { grid-template-columns: 62fr 38fr; }
+  .hv3-who:has(.hv3-panel--newer:focus-within) { grid-template-columns: 38fr 62fr; }
+}
+@media (max-width: 767px) {
+  .hv3-who { grid-template-columns: minmax(0, 1fr); }
+  .hv3-panel { height: 70svh; min-height: 460px; }
+}
+
+/* ==========================================================================
+   5. PROOF: founder, then the client companies
+   ========================================================================== */
+.hv3-proof { background: var(--hv3-ice); color: var(--hv3-midnight); }
+.hv3-founder {
+  display: grid;
+  grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: center;
+  padding-block: clamp(112px, 18vh, 200px) clamp(72px, 12vh, 140px);
+}
+.hv3-founder__photo { max-width: 400px; }
+.hv3-founder__photo img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.hv3-founder__line {
+  margin: 0;
+  max-width: 24ch;
+  font-family: var(--hv3-serif);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+.hv3-founder__cap { margin: 20px 0 0; font-size: 0.9375rem; color: var(--hv3-slate-on-ice); }
+
+.hv3-rail__track {
+  position: relative;
+  list-style: none;
+  margin: 0 auto;
+  padding: 0 0 clamp(96px, 14vh, 160px);
+  width: min(1240px, calc(100% - 2 * var(--gutter)));
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px 32px;
+}
+.hv3-card__photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #dbe4f3;
+}
+.hv3-card__photo img { object-fit: cover; }
+.hv3-card__logo {
+  display: block;
+  height: 44px;
+  width: auto;
+  max-width: 160px;
+  margin-top: 20px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+@media (max-width: 767px) {
+  .hv3-founder { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .hv3-founder__photo { max-width: min(400px, 78vw); }
+  .hv3-rail__track {
+    width: auto;
+    display: flex;
+    gap: 16px;
+    padding: 0 var(--gutter) 96px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .hv3-rail__track::-webkit-scrollbar { display: none; }
+  .hv3-card { flex: 0 0 80vw; scroll-snap-align: start; }
+}
+
+/* ==========================================================================
+   6. APPLY: the close. Rises, then holds.
+   ========================================================================== */
+.hv3-apply { background: var(--hv3-midnight); color: #fff; }
+.hv3-apply__stage { padding-block: clamp(120px, 20vh, 200px) max(15vh, 120px); }
+.hv3-apply__inner { text-align: center; }
+.hv3-apply__h {
+  margin: 0 auto 40px;
+  max-width: 16ch;
+  font-family: var(--hv3-serif);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 5vw, 4.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.hv3-apply__ctas { display: flex; justify-content: center; gap: 12px; }
+.hv3-apply__note { margin: 18px 0 0; font-size: 0.9375rem; color: var(--hv3-slate-on-dark); }
+@media (max-width: 767px) {
+  .hv3-apply__ctas { flex-direction: column; }
+  .hv3-apply__ctas .hv3-btn { width: 100%; min-height: 52px; }
+}
+
+/* ==========================================================================
+   MOTION. Only with JS and without prefers-reduced-motion (MotionRoot).
+   ========================================================================== */
+
+/* 1. Hero: sticky stage, three rates of travel, crew grows from its feet. */
+.hv3[data-motion] .hv3-hero { height: calc(160vh); }
+.hv3[data-motion] .hv3-hero__stage { position: sticky; top: var(--nav); }
+.hv3[data-motion] .hv3-hero__bg { transform: translate3d(0, calc(var(--p) * -2vh), 0) scale(1.04); will-change: transform; }
+.hv3[data-motion] .hv3-hero__h { transform: translate3d(0, calc(var(--p) * -4.5vh), 0); will-change: transform; }
+.hv3[data-motion] .hv3-hero__crew { transform: translateX(-50%) scale(calc(1 + var(--p) * 0.06)); will-change: transform; }
+
+/* 2. How: no pin. Lines arrive one by one; blocks settle into the grid. */
+.hv3[data-motion] .hv3-how { min-height: 120vh; }
+.hv3[data-motion] .hv3-how__l {
+  --k: clamp(0, (var(--p) - 0.27 - var(--i) * 0.035) / 0.07, 1);
+  opacity: var(--k);
+  transform: translate3d(0, calc((1 - var(--k)) * 12px), 0);
+}
+.hv3[data-motion] .hv3-blocks { --s: clamp(0, (var(--p) - 0.26) / 0.24, 1); }
+.hv3[data-motion] .hv3-block {
+  --k: clamp(0, var(--s) * 1.1 - var(--d), 1);
+  --e: calc(var(--k) * (2 - var(--k)));
+  opacity: calc(0.5 + 0.5 * var(--e));
+  transform: translate3d(calc(var(--sx) * (1 - var(--e))), calc(var(--sy) * (1 - var(--e))), 0)
+    rotate(calc(var(--sr) * (1 - var(--e))));
+}
+
+/* 3. Why: pinned for the longest span on the page. */
+.hv3[data-motion] .hv3-why { height: 300vh; }
+.hv3[data-motion] .hv3-why__stage {
+  position: sticky;
+  top: var(--nav);
+  height: var(--stage);
+  padding-block: 24px;
+  display: flex;
+  align-items: center;
+}
+.hv3[data-motion] .hv3-why__grid { width: min(1240px, calc(100% - 2 * var(--gutter))); }
+.hv3[data-motion] .hv3-why__q { opacity: clamp(0, var(--p) / 0.06, 1); }
+.hv3[data-motion] .hv3-why__l {
+  --k: clamp(0, (var(--p) - var(--a)) / 0.07, 1);
+  opacity: var(--k);
+  transform: translate3d(0, calc((1 - var(--k)) * 14px), 0);
+}
+.hv3[data-motion] .hv3-chart {
+  --c: clamp(0, (var(--p) - 0.56) / 0.04, 1);
+  --v: calc(clamp(0, (var(--p) - 0.6) / 0.3, 1) * 5);
+  opacity: var(--c);
+  transform: translate3d(0, calc((1 - var(--c)) * 16px), 0);
+}
+.hv3[data-motion] .hv3-chart__row--owner .hv3-chart__value { opacity: clamp(0, (var(--v) - 2.3) * 5, 1); }
+.hv3[data-motion] .hv3-chart__row--sys .hv3-chart__value { opacity: clamp(0, (var(--v) - 4.8) * 5, 1); }
+.hv3[data-motion] .hv3-chart__solid,
+.hv3[data-motion] .hv3-chart__band { will-change: transform; }
+
+/* 4. Who: the copy rises in as the panels arrive (desktop; mobile panels stack and stay static). */
+@media (min-width: 768px) {
+  .hv3[data-motion] .hv3-panel__body {
+    --k: clamp(0, (var(--p) - 0.4) / 0.07, 1);
+    opacity: var(--k);
+    transform: translate3d(0, calc((1 - var(--k)) * 20px), 0);
+  }
+}
+
+/* 5. Proof: portrait parallax, then the pinned sideways rail (desktop only). */
+@media (min-width: 768px) {
+  .hv3[data-motion] .hv3-founder__photo { transform: translate3d(0, calc((var(--p) - 0.5) * 12vh), 0); }
+  .hv3[data-motion] .hv3-rail { height: 160vh; }
+  .hv3[data-motion] .hv3-rail__stage {
+    position: sticky;
+    top: var(--nav);
+    height: var(--stage);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+  }
+  .hv3[data-motion] .hv3-rail__track {
+    --q: clamp(0, (var(--p) - 0.06) / 0.88, 1);
+    width: 100%;
+    display: flex;
+    gap: 32px;
+    padding: 0 var(--edge);
+    transform: translate3d(calc(var(--q) * var(--travel, 0px) * -1), 0, 0);
+    will-change: transform;
+  }
+  .hv3[data-motion] .hv3-card { flex: 0 0 min(34vw, calc((var(--stage) - 180px) * 4 / 3)); }
+}
+
+/* 6. Apply: rises into place, then holds until the footer pushes it. Never fades out. */
+.hv3[data-motion] .hv3-apply { height: 115svh; }
+.hv3[data-motion] .hv3-apply__stage {
+  position: sticky;
+  top: var(--nav);
+  height: var(--stage);
+  padding-block: 0;
+  display: flex;
+  align-items: center;
+}
+.hv3[data-motion] .hv3-apply__inner {
+  --r: clamp(0, (var(--p) - 0.04) / 0.24, 1);
+  opacity: var(--r);
+  transform: translate3d(0, calc((1 - var(--r)) * 48px), 0);
+}
+
+/* Stacked layout: the blocks sit below the line, so they settle a little later. */
+@media (max-width: 899px) {
+  .hv3[data-motion] .hv3-blocks { --s: clamp(0, (var(--p) - 0.34) / 0.22, 1); }
+}
+
+/* Reduced motion: pointer states change instantly, nothing glides or zooms. */
+@media (prefers-reduced-motion: reduce) {
+  .hv3-who,
+  .hv3-panel__img,
+  .hv3-btn { transition: none; }
+  .hv3-panel:hover .hv3-panel__img,
+  .hv3-btn:active { transform: none; }
+}

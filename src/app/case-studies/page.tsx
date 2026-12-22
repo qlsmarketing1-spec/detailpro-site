@@ -11,17 +11,17 @@ export const metadata: Metadata = {
     'One founder, one detailing company, and a market where billions are changing hands. See what modern systems can do for a local service business.',
   alternates: { canonical: 'https://www.detailpro.tech/case-studies' },
   openGraph: {
-    title: 'Case Studies | Service Pro',
+    title: 'Case Studies | Service Foundry',
     description:
       'One founder, one detailing company, and a market where billions are changing hands. See what modern systems can do for a local service business.',
     url: 'https://www.detailpro.tech/case-studies',
-    images: ['/og/case-studies.jpg'],
+    images: ['/og/case-studies-foundry.jpg'],
   },
-  twitter: { card: 'summary_large_image', images: ['/og/case-studies.jpg'] },
+  twitter: { card: 'summary_large_image', images: ['/og/case-studies-foundry.jpg'] },
 };
 
-const KICKER = 'text-[#5e25fa] font-semibold uppercase tracking-widest text-xs';
-const FRAME = 'relative overflow-hidden rounded-[1.75rem] border border-black/10 shadow-xl shadow-black/5 bg-[#f3f2f8]';
+const KICKER = 'text-[#3867c8] font-semibold uppercase tracking-widest text-xs';
+const FRAME = 'relative overflow-hidden rounded-[1.75rem] border border-black/10 shadow-xl shadow-black/5 bg-[#f1f5fb]';
 
 const LOOP = [
   { n: '01', title: 'Ads bring the calls', body: 'Google and Meta ads that scale up or down with the schedule.' },
@@ -91,13 +91,13 @@ export default function CaseStudiesPage() {
       <main className="bg-white">
         {/* ── Hero ── */}
         <section className="relative overflow-hidden border-b border-black/10">
-          <div className="absolute -top-40 -left-32 w-[700px] h-[700px] bg-[#5e25fa]/12 rounded-full blur-[160px] pointer-events-none" />
-          <div className="absolute top-1/2 right-0 w-[500px] h-[500px] bg-[#280aa5]/8 rounded-full blur-[140px] pointer-events-none" />
+          <div className="absolute -top-40 -left-32 w-[700px] h-[700px] bg-[#6495ed]/12 rounded-full blur-[160px] pointer-events-none" />
+          <div className="absolute top-1/2 right-0 w-[500px] h-[500px] bg-[#2c52a4]/8 rounded-full blur-[140px] pointer-events-none" />
           <div
             className="absolute inset-0 opacity-[0.05] pointer-events-none"
             style={{
               backgroundImage:
-                'linear-gradient(to right, #050119 1px, transparent 1px), linear-gradient(to bottom, #050119 1px, transparent 1px)',
+                'linear-gradient(to right, #0f172a 1px, transparent 1px), linear-gradient(to bottom, #0f172a 1px, transparent 1px)',
               backgroundSize: '64px 64px',
               maskImage: 'radial-gradient(ellipse 80% 60% at 50% 40%, black, transparent)',
               WebkitMaskImage: 'radial-gradient(ellipse 80% 60% at 50% 40%, black, transparent)',
@@ -105,17 +105,17 @@ export default function CaseStudiesPage() {
           />
           <div className="relative max-w-7xl mx-auto px-6 pt-16 pb-16 md:pb-24">
             <div className="flex items-center justify-between gap-4 border-b border-black/12 pb-4 mb-12 md:mb-16">
-              <span className="text-[11px] uppercase tracking-[0.28em] text-[#6b6b76] font-semibold">Service Pro Case Studies</span>
+              <span className="text-[11px] uppercase tracking-[0.28em] text-[#64748b] font-semibold">Service Foundry Case Studies</span>
               <span className="hidden md:block h-px flex-1 bg-black/10" />
-              <span className="text-[11px] uppercase tracking-[0.28em] text-[#6b6b76] font-semibold">MMXXVI</span>
+              <span className="text-[11px] uppercase tracking-[0.28em] text-[#64748b] font-semibold">MMXXVI</span>
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
-              <h1 className="lg:col-span-8 font-serif text-[42px] md:text-6xl xl:text-[76px] font-medium text-[#050119] leading-[1.02] tracking-tight">
+              <h1 className="lg:col-span-8 font-serif text-[42px] md:text-6xl xl:text-[76px] font-medium text-[#0f172a] leading-[1.02] tracking-tight">
                 An old-fashioned industry.
                 <br />
-                <span className="text-[#5e25fa]">A modern system.</span>
+                <span className="text-brand-gradient">A modern system.</span>
               </h1>
-              <p className="lg:col-span-4 text-[#6b6b76] text-base leading-relaxed max-w-sm lg:pb-3">
+              <p className="lg:col-span-4 text-[#64748b] text-base leading-relaxed max-w-sm lg:pb-3">
                 One founder proved it in his own hometown. Now the money is moving into local services, and the businesses built on systems are the ones that capture it.
               </p>
             </div>
@@ -128,42 +128,47 @@ export default function CaseStudiesPage() {
             <div className="lg:col-span-5 lg:sticky lg:top-28">
               <Reveal>
                 <p className={`${KICKER} mb-4`}>Case 01 · The founder</p>
-                <h2 className="font-serif text-4xl md:text-5xl font-medium text-[#050119] leading-[1.08] tracking-tight mb-8">
+                <h2 className="font-serif text-4xl md:text-5xl font-medium text-[#0f172a] leading-[1.08] tracking-tight mb-8">
                   Shine Squad.
                 </h2>
                 <div className="space-y-7">
                   <div>
-                    <p className="text-[11px] uppercase tracking-[0.25em] text-[#6b6b76] font-semibold mb-2">The situation</p>
-                    <p className="text-[#050119]/80 leading-relaxed">
+                    <p className="text-[11px] uppercase tracking-[0.25em] text-[#64748b] font-semibold mb-2">The situation</p>
+                    <p className="text-[#0f172a]/80 leading-relaxed">
                       Detailing is an old-fashioned industry. The biggest players in Minneapolis looked untouchable, and most owners run on memory, text threads, and a cell phone.
                     </p>
                   </div>
                   <div>
-                    <p className="text-[11px] uppercase tracking-[0.25em] text-[#6b6b76] font-semibold mb-2">The move</p>
-                    <p className="text-[#050119]/80 leading-relaxed">
+                    <p className="text-[11px] uppercase tracking-[0.25em] text-[#64748b] font-semibold mb-2">The move</p>
+                    <p className="text-[#0f172a]/80 leading-relaxed">
                       Two years ago, Brady Schlapkohl started Shine Squad. His edge wasn&apos;t working harder. It was applying modern systems to an industry that had never used them.
                     </p>
                   </div>
                   <div>
-                    <p className="text-[11px] uppercase tracking-[0.25em] text-[#6b6b76] font-semibold mb-2">The proof point</p>
-                    <p className="font-serif text-2xl md:text-[28px] text-[#050119] leading-snug">
-                      One of the largest detailing companies in Minneapolis, <span className="text-[#5e25fa]">within a year.</span>
+                    <p className="text-[11px] uppercase tracking-[0.25em] text-[#64748b] font-semibold mb-2">The proof point</p>
+                    <p className="font-serif text-2xl md:text-[28px] text-[#0f172a] leading-snug">
+                      One of the largest detailing companies in Minneapolis, <span className="text-[#3867c8]">within a year.</span>
                     </p>
                   </div>
+                  <p>
+                    <Link href="/industries/car-detailing" className="text-sm font-semibold text-[#3867c8] hover:text-[#2c52a4] transition-colors">
+                      How we grow car detailing businesses <span aria-hidden="true">→</span>
+                    </Link>
+                  </p>
                 </div>
                 <div className="mt-10 pt-6 border-t border-black/10 flex items-center gap-4">
-                  <div className="relative w-14 h-14 rounded-full overflow-hidden border border-[#5e25fa]/25 shrink-0">
+                  <div className="relative w-14 h-14 rounded-full overflow-hidden border border-[#3867c8]/25 shrink-0">
                     <Image
-                      src="/images/team/brady-schlapkohl-founder-service-pro.webp"
-                      alt="Brady Schlapkohl, founder of Service Pro"
+                      src="/images/team/brady-schlapkohl-founder-service-foundry.webp"
+                      alt="Brady Schlapkohl, founder of Service Foundry"
                       fill
                       sizes="56px"
                       className="object-cover"
                     />
                   </div>
                   <div>
-                    <p className="text-[#050119] font-semibold text-sm">Brady Schlapkohl</p>
-                    <p className="text-[#6b6b76] text-sm">Founder, Shine Squad and Service Pro</p>
+                    <p className="text-[#0f172a] font-semibold text-sm">Brady Schlapkohl</p>
+                    <p className="text-[#64748b] text-sm">Founder, Shine Squad and Service Foundry</p>
                   </div>
                 </div>
               </Reveal>
@@ -212,14 +217,14 @@ export default function CaseStudiesPage() {
         </section>
 
         {/* ── The loop ── */}
-        <section className="px-6 py-20 md:py-24 bg-[#f7f6fb] border-y border-black/10">
+        <section className="px-6 py-20 md:py-24 bg-[#f5f8fe] border-y border-black/10">
           <div className="max-w-6xl mx-auto">
             <Reveal className="max-w-2xl mb-14">
               <p className={`${KICKER} mb-4`}>The mechanism</p>
-              <h2 className="font-serif text-3xl md:text-5xl font-medium text-[#050119] leading-[1.1] tracking-tight mb-5">
-                The loop Service Pro installs.
+              <h2 className="font-serif text-3xl md:text-5xl font-medium text-[#0f172a] leading-[1.1] tracking-tight mb-5">
+                The loop Service Foundry installs.
               </h2>
-              <p className="text-[#6b6b76] text-lg leading-relaxed">
+              <p className="text-[#64748b] text-lg leading-relaxed">
                 Not a website, ads, and a CRM. One connected system that runs on its own after launch, and we maintain it behind the scenes.
               </p>
             </Reveal>
@@ -229,18 +234,18 @@ export default function CaseStudiesPage() {
                 <li key={step.n}>
                   <Reveal delay={i * 80} className="h-full">
                     <div className="h-full bg-white border border-black/10 rounded-3xl p-7 relative">
-                      <span className="font-serif text-5xl text-transparent select-none" style={{ WebkitTextStroke: '1px rgba(94,37,250,0.55)' }} aria-hidden="true">
+                      <span className="font-serif text-5xl text-transparent select-none" style={{ WebkitTextStroke: '1px rgba(56,103,200,0.55)' }} aria-hidden="true">
                         {step.n}
                       </span>
-                      <h3 className="font-bold text-[#050119] text-lg mt-4 mb-2">{step.title}</h3>
-                      <p className="text-[#6b6b76] text-sm leading-relaxed">{step.body}</p>
+                      <h3 className="font-bold text-[#0f172a] text-lg mt-4 mb-2">{step.title}</h3>
+                      <p className="text-[#64748b] text-sm leading-relaxed">{step.body}</p>
                     </div>
                   </Reveal>
                 </li>
               ))}
             </ol>
-            <p className="mt-6 text-sm text-[#6b6b76] flex items-center gap-2">
-              <svg className="w-4 h-4 text-[#5e25fa]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <p className="mt-6 text-sm text-[#64748b] flex items-center gap-2">
+              <svg className="w-4 h-4 text-[#3867c8]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v6h6M20 20v-6h-6M20 10a8 8 0 00-14.9-3M4 14a8 8 0 0014.9 3" />
               </svg>
               Then the loop starts again, with more jobs.
@@ -249,12 +254,12 @@ export default function CaseStudiesPage() {
         </section>
 
         {/* ── Market shift ── */}
-        <section className="px-6 py-24 md:py-32 bg-[#050119] relative overflow-hidden">
-          <div className="absolute -top-40 right-0 w-[600px] h-[600px] bg-[#5e25fa]/15 rounded-full blur-[160px] pointer-events-none" />
+        <section className="px-6 py-24 md:py-32 bg-[#0f172a] relative overflow-hidden">
+          <div className="absolute -top-40 right-0 w-[600px] h-[600px] bg-[#6495ed]/15 rounded-full blur-[160px] pointer-events-none" />
           <div className="relative max-w-6xl mx-auto">
             <Reveal className="max-w-3xl mb-14">
-              <p className="text-[#a78bfa] font-semibold uppercase tracking-widest text-xs mb-4">Case 02 · The market</p>
-              <h2 className="font-serif text-3xl md:text-5xl font-medium text-[#e7e6ee] leading-[1.1] tracking-tight mb-5">
+              <p className="text-[#6495ed] font-semibold uppercase tracking-widest text-xs mb-4">Case 02 · The market</p>
+              <h2 className="font-serif text-3xl md:text-5xl font-medium text-[#eef4ff] leading-[1.1] tracking-tight mb-5">
                 Wall Street found local services.
               </h2>
               <p className="text-[#a3a3a3] text-lg leading-relaxed">
@@ -266,12 +271,12 @@ export default function CaseStudiesPage() {
               {DEALS.map((d, i) => (
                 <Reveal key={d.title} delay={i * 80} className="h-full">
                   <div className="h-full bg-white/[0.04] border border-white/10 rounded-3xl p-7 flex flex-col">
-                    <p className="font-serif text-6xl md:text-7xl text-[#e7e6ee] leading-none mb-5">{d.figure}</p>
-                    <h3 className="text-[#e7e6ee] font-bold mb-2">{d.title}</h3>
+                    <p className="font-serif text-6xl md:text-7xl text-[#eef4ff] leading-none mb-5">{d.figure}</p>
+                    <h3 className="text-[#eef4ff] font-bold mb-2">{d.title}</h3>
                     <p className="text-[#a3a3a3] text-sm leading-relaxed mb-5">{d.body}</p>
-                    <p className="mt-auto text-xs text-[#a78bfa]">
+                    <p className="mt-auto text-xs text-[#6495ed]">
                       {d.source.href ? (
-                        <a href={d.source.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-[#e7e6ee] transition-colors">
+                        <a href={d.source.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-[#eef4ff] transition-colors">
                           {d.source.label}
                         </a>
                       ) : (
@@ -285,14 +290,14 @@ export default function CaseStudiesPage() {
 
             <Reveal className="mb-4">
               <div className="border border-white/10 rounded-3xl p-7 md:p-9 bg-white/[0.02]">
-                <p className="text-[#a78bfa] font-semibold uppercase tracking-widest text-xs mb-6">
+                <p className="text-[#6495ed] font-semibold uppercase tracking-widest text-xs mb-6">
                   Three companies buying landscaping businesses
                 </p>
                 <ul className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   {LANDSCAPING_BUYERS.map((b) => (
                     <li key={b.name} className="bg-white/[0.05] border border-white/10 rounded-2xl p-6">
-                      <p className="text-[#e7e6ee] font-bold text-lg mb-4">{b.name}</p>
-                      <p className="font-serif text-5xl text-[#a78bfa] leading-none mb-2">{b.count}</p>
+                      <p className="text-[#eef4ff] font-bold text-lg mb-4">{b.name}</p>
+                      <p className="font-serif text-5xl text-[#6495ed] leading-none mb-2">{b.count}</p>
                       <p className="text-[#a3a3a3] text-sm">{b.line}</p>
                     </li>
                   ))}
@@ -304,8 +309,8 @@ export default function CaseStudiesPage() {
               {STATS.map((s, i) => (
                 <Reveal key={s.figure} delay={i * 80} className="h-full">
                   <div className="h-full border border-white/10 rounded-3xl p-7">
-                    <p className="font-serif text-4xl text-[#a78bfa] leading-none mb-3">{s.figure}</p>
-                    <p className="text-[#e7e6ee]/85 text-sm leading-relaxed mb-3">{s.body}</p>
+                    <p className="font-serif text-4xl text-[#6495ed] leading-none mb-3">{s.figure}</p>
+                    <p className="text-[#eef4ff]/85 text-sm leading-relaxed mb-3">{s.body}</p>
                     <p className="text-xs text-[#a3a3a3]">{s.source}</p>
                   </div>
                 </Reveal>
@@ -324,11 +329,11 @@ export default function CaseStudiesPage() {
             <Reveal className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-12">
               <div>
                 <p className={`${KICKER} mb-4`}>The portfolio</p>
-                <h2 className="font-serif text-3xl md:text-5xl font-medium text-[#050119] leading-[1.1] tracking-tight">
+                <h2 className="font-serif text-3xl md:text-5xl font-medium text-[#0f172a] leading-[1.1] tracking-tight">
                   Owner-operated. Built alongside.
                 </h2>
               </div>
-              <Link href="/companies" className="text-[#5e25fa] font-semibold hover:underline underline-offset-4 shrink-0">
+              <Link href="/companies" className="text-[#3867c8] font-semibold hover:underline underline-offset-4 shrink-0">
                 See all companies →
               </Link>
             </Reveal>
@@ -347,8 +352,8 @@ export default function CaseStudiesPage() {
                         style={{ objectPosition: c.pos }}
                       />
                     </div>
-                    <p className="mt-4 font-bold text-[#050119]">{c.name}</p>
-                    <p className="text-sm text-[#6b6b76]">{c.line}</p>
+                    <p className="mt-4 font-bold text-[#0f172a]">{c.name}</p>
+                    <p className="text-sm text-[#64748b]">{c.line}</p>
                   </Link>
                 </Reveal>
               ))}
@@ -359,19 +364,19 @@ export default function CaseStudiesPage() {
         {/* ── CTA ── */}
         <section className="px-6 pb-24 md:pb-32">
           <Reveal>
-            <div className="max-w-4xl mx-auto text-center border border-black/10 rounded-[2rem] px-6 py-16 md:py-20 bg-[#f7f6fb] relative overflow-hidden">
-              <div className="absolute -bottom-24 left-1/2 -translate-x-1/2 w-[500px] h-[300px] bg-[#5e25fa]/12 rounded-full blur-[120px] pointer-events-none" />
+            <div className="max-w-4xl mx-auto text-center border border-black/10 rounded-[2rem] px-6 py-16 md:py-20 bg-[#f5f8fe] relative overflow-hidden">
+              <div className="absolute -bottom-24 left-1/2 -translate-x-1/2 w-[500px] h-[300px] bg-[#6495ed]/12 rounded-full blur-[120px] pointer-events-none" />
               <div className="relative">
                 <p className={`${KICKER} mb-4`}>Case 03 · You</p>
-                <h2 className="font-serif text-4xl md:text-6xl font-medium text-[#050119] leading-[1.05] tracking-tight mb-5">
+                <h2 className="font-serif text-4xl md:text-6xl font-medium text-[#0f172a] leading-[1.05] tracking-tight mb-5">
                   Your case study is next.
                 </h2>
-                <p className="text-[#6b6b76] text-lg max-w-xl mx-auto mb-9 leading-relaxed">
+                <p className="text-[#64748b] text-lg max-w-xl mx-auto mb-9 leading-relaxed">
                   We only take owners we believe will succeed, and one partner per trade in each market. Partner case studies will be published here as they&apos;re completed.
                 </p>
                 <Link
                   href="/apply"
-                  className="inline-block bg-[#5e25fa] hover:bg-[#4a1db8] text-white font-bold px-10 py-4 rounded-full text-lg transition-all hover:scale-105 hover:shadow-[0_0_40px_rgba(94,37,250,0.45)] active:scale-95"
+                  className="inline-block btn-brand text-white font-bold px-10 py-4 rounded-full text-lg transition-all hover:scale-105 hover:shadow-[0_0_40px_rgba(56,103,200,0.45)] active:scale-95"
                 >
                   Apply Now
                 </Link>

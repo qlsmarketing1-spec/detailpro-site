@@ -4,6 +4,8 @@ export interface QuizOption {
   value: string;
   label: string;
   exclusive?: boolean;
+  /** Selecting this option asks for a typed answer before moving on (e.g. "Other"). */
+  freeText?: boolean;
 }
 
 interface QuizOptionListProps {

@@ -29,7 +29,7 @@ type Props = {
 
 const FRAME =
   'relative h-full w-full overflow-hidden rounded-3xl ring-1 ring-black/10 shadow-xl shadow-black/5 ' +
-  'transition-all duration-500 ease-out group-hover:ring-[#5e25fa]/30 group-hover:shadow-2xl group-hover:shadow-[#5e25fa]/15';
+  'transition-all duration-500 ease-out group-hover:ring-[#3867c8]/30 group-hover:shadow-2xl group-hover:shadow-[#3867c8]/15';
 
 const IMG = 'object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.04]';
 

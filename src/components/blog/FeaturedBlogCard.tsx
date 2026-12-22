@@ -12,7 +12,7 @@ export default function FeaturedBlogCard({ featured, trending }: FeaturedBlogCar
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-16">
       {/* Featured (2/3) */}
       <Link href={`/blog/${featured.slug}`} className="lg:col-span-2 group block">
-        <div className="bg-white/5 border border-white/10 rounded-2xl overflow-hidden hover:border-[#5e25fa]/40 transition-colors h-full">
+        <div className="bg-white/5 border border-white/10 rounded-2xl overflow-hidden hover:border-[#3867c8]/40 transition-colors h-full">
           <div className="relative aspect-video">
             <Image
               src={featured.image}
@@ -24,8 +24,8 @@ export default function FeaturedBlogCard({ featured, trending }: FeaturedBlogCar
             />
           </div>
           <div className="p-8">
-            <span className="text-[#5e25fa] text-xs font-semibold uppercase tracking-widest">{featured.category}</span>
-            <h2 className="text-[#e7e6ee] font-bold text-2xl mt-2 mb-3 group-hover:text-white transition-colors">{featured.title}</h2>
+            <span className="text-[#3867c8] text-xs font-semibold uppercase tracking-widest">{featured.category}</span>
+            <h2 className="text-[#eef4ff] font-bold text-2xl mt-2 mb-3 group-hover:text-white transition-colors">{featured.title}</h2>
             <p className="text-[#a3a3a3] mb-4">{featured.description}</p>
             <div className="flex items-center gap-3 text-xs text-[#a3a3a3]">
               <span>{new Date(featured.publishDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
@@ -41,9 +41,9 @@ export default function FeaturedBlogCard({ featured, trending }: FeaturedBlogCar
         <h3 className="text-[#a3a3a3] text-sm font-semibold uppercase tracking-widest">Trending</h3>
         {trending.slice(0, 3).map((post) => (
           <Link key={post.id} href={`/blog/${post.slug}`} className="group block">
-            <div className="bg-white/5 border border-white/10 rounded-xl p-4 hover:border-[#5e25fa]/40 transition-colors">
-              <span className="text-[#5e25fa] text-xs font-semibold uppercase tracking-widest">{post.category}</span>
-              <h4 className="text-[#e7e6ee] font-semibold text-sm mt-1 group-hover:text-white transition-colors line-clamp-2">{post.title}</h4>
+            <div className="bg-white/5 border border-white/10 rounded-xl p-4 hover:border-[#3867c8]/40 transition-colors">
+              <span className="text-[#3867c8] text-xs font-semibold uppercase tracking-widest">{post.category}</span>
+              <h4 className="text-[#eef4ff] font-semibold text-sm mt-1 group-hover:text-white transition-colors line-clamp-2">{post.title}</h4>
               <p className="text-[#a3a3a3] text-xs mt-1">{post.readTime} read</p>
             </div>
           </Link>

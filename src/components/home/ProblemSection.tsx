@@ -25,13 +25,13 @@ export default function ProblemSection() {
       <div className="relative max-w-6xl mx-auto">
         {/* Header */}
         <div className="text-center mb-16">
-          <p className="text-[#5e25fa] font-semibold uppercase tracking-widest text-sm mb-4">Who This Is For</p>
-          <h2 className="text-4xl md:text-6xl font-black text-[#050119] mb-6">
+          <p className="text-[#3867c8] font-semibold uppercase tracking-widest text-sm mb-4">Who This Is For</p>
+          <h2 className="text-4xl md:text-6xl font-black text-[#0f172a] mb-6">
             Two different owners.
             <br />
             Same underlying fear.
           </h2>
-          <p className="font-serif-italic text-2xl md:text-3xl text-[#6b6b76] max-w-2xl mx-auto">
+          <p className="font-serif-italic text-2xl md:text-3xl text-[#64748b] max-w-2xl mx-auto">
             That the business depends entirely on them — and if something goes wrong, there&apos;s no safety net.
           </p>
         </div>
@@ -41,13 +41,13 @@ export default function ProblemSection() {
           {owners.map((owner) => (
             <div
               key={owner.label}
-              className="bg-black/[0.03] border border-black/10 rounded-3xl p-8 md:p-10 hover:bg-black/[0.05] hover:border-[#5e25fa]/30 transition-all"
+              className="bg-black/[0.03] border border-black/10 rounded-3xl p-8 md:p-10 hover:bg-black/[0.05] hover:border-[#3867c8]/30 transition-all"
             >
-              <div className="w-12 h-12 bg-[#5e25fa]/20 rounded-2xl flex items-center justify-center text-[#5e25fa] mb-6">
+              <div className="w-12 h-12 bg-[#3867c8]/20 rounded-2xl flex items-center justify-center text-[#3867c8] mb-6">
                 {owner.icon}
               </div>
-              <h3 className="text-xl font-bold text-[#050119] mb-4">{owner.label}</h3>
-              <p className="text-[#6b6b76] leading-relaxed">{owner.text}</p>
+              <h3 className="text-xl font-bold text-[#0f172a] mb-4">{owner.label}</h3>
+              <p className="text-[#64748b] leading-relaxed">{owner.text}</p>
             </div>
           ))}
         </div>
@@ -55,7 +55,7 @@ export default function ProblemSection() {
         <div className="text-center">
           <a
             href="/ads"
-            className="inline-block bg-[#5e25fa] hover:bg-[#4a1db8] text-white font-bold px-8 py-4 rounded-full text-lg transition-all hover:shadow-[0_0_30px_rgba(94,37,250,0.4)]"
+            className="inline-block btn-brand text-white font-bold px-8 py-4 rounded-full text-lg transition-all hover:shadow-[0_0_30px_rgba(56,103,200,0.4)]"
           >
             See How the Partnership Works
           </a>

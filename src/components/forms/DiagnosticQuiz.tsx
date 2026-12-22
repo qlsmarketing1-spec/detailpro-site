@@ -137,16 +137,16 @@ export default function DiagnosticQuiz() {
   if (step === 0) {
     return (
       <div className="bg-white/4 border border-white/8 rounded-3xl p-8 text-center max-w-2xl mx-auto">
-        <span className="inline-block bg-[#5e25fa]/15 border border-[#5e25fa]/30 text-[#a78bfa] text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full mb-4">
+        <span className="inline-block bg-[#3867c8]/15 border border-[#3867c8]/30 text-[#6495ed] text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full mb-4">
           Free · 3 minutes
         </span>
-        <h2 className="text-2xl font-black text-[#e7e6ee] mb-3">Diagnose your detailing business</h2>
+        <h2 className="text-2xl font-black text-[#eef4ff] mb-3">Diagnose your detailing business</h2>
         <p className="text-[#a3a3a3] text-sm mb-8 max-w-sm mx-auto">
           15 questions. Get a score, see exactly what's broken, and get a personalized prescription.
         </p>
         <button
           onClick={() => setStep(1)}
-          className="bg-[#5e25fa] hover:bg-[#4d1fe0] text-white font-semibold px-8 py-3.5 rounded-full transition-colors"
+          className="bg-[#3867c8] hover:bg-[#2c52a4] text-white font-semibold px-8 py-3.5 rounded-full transition-colors"
         >
           Start the Diagnostic →
         </button>
@@ -167,12 +167,12 @@ export default function DiagnosticQuiz() {
           </div>
           <div className="h-1.5 bg-white/10 rounded-full overflow-hidden">
             <div
-              className="h-full bg-[#5e25fa] rounded-full transition-all duration-300"
+              className="h-full bg-[#3867c8] rounded-full transition-all duration-300"
               style={{ width: `${progress}%` }}
             />
           </div>
         </div>
-        <p className="text-[#e7e6ee] font-semibold text-lg mb-8 leading-snug">{q.text}</p>
+        <p className="text-[#eef4ff] font-semibold text-lg mb-8 leading-snug">{q.text}</p>
         <div className="flex gap-4">
           <button
             onClick={() => handleDiagnosticAnswer(true)}
@@ -188,7 +188,7 @@ export default function DiagnosticQuiz() {
           </button>
         </div>
         {step > 1 && (
-          <button onClick={() => setStep(step - 1)} className="mt-4 text-[#a3a3a3] text-sm hover:text-[#e7e6ee] transition-colors">
+          <button onClick={() => setStep(step - 1)} className="mt-4 text-[#a3a3a3] text-sm hover:text-[#eef4ff] transition-colors">
             ← Back
           </button>
         )}
@@ -206,22 +206,22 @@ export default function DiagnosticQuiz() {
             <span>{Math.round((11 / TOTAL_QUESTIONS) * 100)}%</span>
           </div>
           <div className="h-1.5 bg-white/10 rounded-full overflow-hidden">
-            <div className="h-full bg-[#5e25fa] rounded-full" style={{ width: `${Math.round((11 / TOTAL_QUESTIONS) * 100)}%` }} />
+            <div className="h-full bg-[#3867c8] rounded-full" style={{ width: `${Math.round((11 / TOTAL_QUESTIONS) * 100)}%` }} />
           </div>
         </div>
-        <p className="text-[#e7e6ee] font-semibold text-lg mb-6">What's your current monthly revenue?</p>
+        <p className="text-[#eef4ff] font-semibold text-lg mb-6">What's your current monthly revenue?</p>
         <div className="flex flex-col gap-2">
           {revenueOptions.map((opt) => (
             <button
               key={opt}
               onClick={() => { setRevenue(opt); setStep(12); }}
-              className={`text-left px-5 py-3.5 rounded-2xl border transition-colors text-sm ${revenue === opt ? 'bg-[#5e25fa]/20 border-[#5e25fa]/50 text-[#e7e6ee]' : 'bg-white/3 border-white/10 text-[#a3a3a3] hover:bg-white/6 hover:text-[#e7e6ee]'}`}
+              className={`text-left px-5 py-3.5 rounded-2xl border transition-colors text-sm ${revenue === opt ? 'bg-[#3867c8]/20 border-[#3867c8]/50 text-[#eef4ff]' : 'bg-white/3 border-white/10 text-[#a3a3a3] hover:bg-white/6 hover:text-[#eef4ff]'}`}
             >
               {opt}
             </button>
           ))}
         </div>
-        <button onClick={() => setStep(10)} className="mt-4 text-[#a3a3a3] text-sm hover:text-[#e7e6ee] transition-colors">← Back</button>
+        <button onClick={() => setStep(10)} className="mt-4 text-[#a3a3a3] text-sm hover:text-[#eef4ff] transition-colors">← Back</button>
       </div>
     );
   }
@@ -236,22 +236,22 @@ export default function DiagnosticQuiz() {
             <span>{Math.round((12 / TOTAL_QUESTIONS) * 100)}%</span>
           </div>
           <div className="h-1.5 bg-white/10 rounded-full overflow-hidden">
-            <div className="h-full bg-[#5e25fa] rounded-full" style={{ width: `${Math.round((12 / TOTAL_QUESTIONS) * 100)}%` }} />
+            <div className="h-full bg-[#3867c8] rounded-full" style={{ width: `${Math.round((12 / TOTAL_QUESTIONS) * 100)}%` }} />
           </div>
         </div>
-        <p className="text-[#e7e6ee] font-semibold text-lg mb-6">What's your revenue goal for the next 90 days?</p>
+        <p className="text-[#eef4ff] font-semibold text-lg mb-6">What's your revenue goal for the next 90 days?</p>
         <div className="flex flex-col gap-2">
           {goalOptions.map((opt) => (
             <button
               key={opt}
               onClick={() => { setGoal(opt); setStep(13); }}
-              className={`text-left px-5 py-3.5 rounded-2xl border transition-colors text-sm ${goal === opt ? 'bg-[#5e25fa]/20 border-[#5e25fa]/50 text-[#e7e6ee]' : 'bg-white/3 border-white/10 text-[#a3a3a3] hover:bg-white/6 hover:text-[#e7e6ee]'}`}
+              className={`text-left px-5 py-3.5 rounded-2xl border transition-colors text-sm ${goal === opt ? 'bg-[#3867c8]/20 border-[#3867c8]/50 text-[#eef4ff]' : 'bg-white/3 border-white/10 text-[#a3a3a3] hover:bg-white/6 hover:text-[#eef4ff]'}`}
             >
               {opt}
             </button>
           ))}
         </div>
-        <button onClick={() => setStep(11)} className="mt-4 text-[#a3a3a3] text-sm hover:text-[#e7e6ee] transition-colors">← Back</button>
+        <button onClick={() => setStep(11)} className="mt-4 text-[#a3a3a3] text-sm hover:text-[#eef4ff] transition-colors">← Back</button>
       </div>
     );
   }
@@ -266,22 +266,22 @@ export default function DiagnosticQuiz() {
             <span>{Math.round((13 / TOTAL_QUESTIONS) * 100)}%</span>
           </div>
           <div className="h-1.5 bg-white/10 rounded-full overflow-hidden">
-            <div className="h-full bg-[#5e25fa] rounded-full" style={{ width: `${Math.round((13 / TOTAL_QUESTIONS) * 100)}%` }} />
+            <div className="h-full bg-[#3867c8] rounded-full" style={{ width: `${Math.round((13 / TOTAL_QUESTIONS) * 100)}%` }} />
           </div>
         </div>
-        <p className="text-[#e7e6ee] font-semibold text-lg mb-6">What's your biggest single bottleneck right now?</p>
+        <p className="text-[#eef4ff] font-semibold text-lg mb-6">What's your biggest single bottleneck right now?</p>
         <div className="flex flex-col gap-2">
           {bottleneckOptions.map((opt) => (
             <button
               key={opt}
               onClick={() => { setBottleneck(opt); setStep(14); }}
-              className={`text-left px-5 py-3.5 rounded-2xl border transition-colors text-sm ${bottleneck === opt ? 'bg-[#5e25fa]/20 border-[#5e25fa]/50 text-[#e7e6ee]' : 'bg-white/3 border-white/10 text-[#a3a3a3] hover:bg-white/6 hover:text-[#e7e6ee]'}`}
+              className={`text-left px-5 py-3.5 rounded-2xl border transition-colors text-sm ${bottleneck === opt ? 'bg-[#3867c8]/20 border-[#3867c8]/50 text-[#eef4ff]' : 'bg-white/3 border-white/10 text-[#a3a3a3] hover:bg-white/6 hover:text-[#eef4ff]'}`}
             >
               {opt}
             </button>
           ))}
         </div>
-        <button onClick={() => setStep(12)} className="mt-4 text-[#a3a3a3] text-sm hover:text-[#e7e6ee] transition-colors">← Back</button>
+        <button onClick={() => setStep(12)} className="mt-4 text-[#a3a3a3] text-sm hover:text-[#eef4ff] transition-colors">← Back</button>
       </div>
     );
   }
@@ -296,25 +296,25 @@ export default function DiagnosticQuiz() {
             <span>{Math.round((14 / TOTAL_QUESTIONS) * 100)}%</span>
           </div>
           <div className="h-1.5 bg-white/10 rounded-full overflow-hidden">
-            <div className="h-full bg-[#5e25fa] rounded-full" style={{ width: `${Math.round((14 / TOTAL_QUESTIONS) * 100)}%` }} />
+            <div className="h-full bg-[#3867c8] rounded-full" style={{ width: `${Math.round((14 / TOTAL_QUESTIONS) * 100)}%` }} />
           </div>
         </div>
-        <p className="text-[#e7e6ee] font-semibold text-lg mb-2">What have you already tried that didn't work?</p>
+        <p className="text-[#eef4ff] font-semibold text-lg mb-2">What have you already tried that didn't work?</p>
         <p className="text-[#a3a3a3] text-xs mb-4">Optional — but this helps us give you a better audit</p>
         <textarea
           value={tried}
           onChange={(e) => setTried(e.target.value)}
           placeholder="Be specific — e.g. 'ran Facebook ads for 2 months, got clicks but no bookings'"
           rows={3}
-          className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-[#e7e6ee] placeholder:text-[#a3a3a3] focus:outline-none focus:border-[#5e25fa]/60 resize-none mb-4"
+          className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-[#eef4ff] placeholder:text-[#a3a3a3] focus:outline-none focus:border-[#3867c8]/60 resize-none mb-4"
         />
         <button
           onClick={() => setStep(15)}
-          className="w-full bg-[#5e25fa] hover:bg-[#4d1fe0] text-white font-semibold py-3 rounded-full transition-colors"
+          className="w-full bg-[#3867c8] hover:bg-[#2c52a4] text-white font-semibold py-3 rounded-full transition-colors"
         >
           Continue →
         </button>
-        <button onClick={() => setStep(13)} className="mt-3 text-[#a3a3a3] text-sm hover:text-[#e7e6ee] transition-colors">← Back</button>
+        <button onClick={() => setStep(13)} className="mt-3 text-[#a3a3a3] text-sm hover:text-[#eef4ff] transition-colors">← Back</button>
       </div>
     );
   }
@@ -329,10 +329,10 @@ export default function DiagnosticQuiz() {
             <span>99%</span>
           </div>
           <div className="h-1.5 bg-white/10 rounded-full overflow-hidden">
-            <div className="h-full bg-[#5e25fa] rounded-full" style={{ width: '99%' }} />
+            <div className="h-full bg-[#3867c8] rounded-full" style={{ width: '99%' }} />
           </div>
         </div>
-        <p className="text-[#e7e6ee] font-semibold text-lg mb-2">Last one — drop your website, Instagram, and city.</p>
+        <p className="text-[#eef4ff] font-semibold text-lg mb-2">Last one — drop your website, Instagram, and city.</p>
         <p className="text-[#a3a3a3] text-xs mb-4">This lets us give you a real audit, not a generic one.</p>
         <div className="flex flex-col gap-3 mb-4">
           <input
@@ -341,31 +341,31 @@ export default function DiagnosticQuiz() {
             value={websiteUrl}
             onChange={(e) => setWebsiteUrl(e.target.value)}
             placeholder="yourwebsite.com"
-            className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-[#e7e6ee] placeholder:text-[#a3a3a3] focus:outline-none focus:border-[#5e25fa]/60"
+            className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-[#eef4ff] placeholder:text-[#a3a3a3] focus:outline-none focus:border-[#3867c8]/60"
           />
           <input
             type="text"
             value={instagram}
             onChange={(e) => setInstagram(e.target.value)}
             placeholder="@yourhandle (optional)"
-            className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-[#e7e6ee] placeholder:text-[#a3a3a3] focus:outline-none focus:border-[#5e25fa]/60"
+            className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-[#eef4ff] placeholder:text-[#a3a3a3] focus:outline-none focus:border-[#3867c8]/60"
           />
           <input
             type="text"
             value={city}
             onChange={(e) => setCity(e.target.value)}
             placeholder="City, State — e.g. Austin, TX (optional)"
-            className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-[#e7e6ee] placeholder:text-[#a3a3a3] focus:outline-none focus:border-[#5e25fa]/60"
+            className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-[#eef4ff] placeholder:text-[#a3a3a3] focus:outline-none focus:border-[#3867c8]/60"
           />
         </div>
         <button
           onClick={() => { if (websiteUrl) setStep(16); }}
           disabled={!websiteUrl}
-          className="w-full bg-[#5e25fa] hover:bg-[#4d1fe0] disabled:opacity-50 text-white font-semibold py-3 rounded-full transition-colors"
+          className="w-full bg-[#3867c8] hover:bg-[#2c52a4] disabled:opacity-50 text-white font-semibold py-3 rounded-full transition-colors"
         >
           See My Results →
         </button>
-        <button onClick={() => setStep(14)} className="mt-3 text-[#a3a3a3] text-sm hover:text-[#e7e6ee] transition-colors">← Back</button>
+        <button onClick={() => setStep(14)} className="mt-3 text-[#a3a3a3] text-sm hover:text-[#eef4ff] transition-colors">← Back</button>
       </div>
     );
   }
@@ -374,8 +374,8 @@ export default function DiagnosticQuiz() {
   if (step === 16) {
     return (
       <div className="bg-white/4 border border-white/8 rounded-3xl p-8 max-w-2xl mx-auto">
-        <div className="h-1.5 bg-[#5e25fa] rounded-full mb-6" />
-        <h2 className="text-xl font-bold text-[#e7e6ee] mb-2">Where should we send your results?</h2>
+        <div className="h-1.5 bg-[#3867c8] rounded-full mb-6" />
+        <h2 className="text-xl font-bold text-[#eef4ff] mb-2">Where should we send your results?</h2>
         <p className="text-[#a3a3a3] text-sm mb-6">
           You'll see them instantly — and get a personal Loom audit video within 24 hours.
         </p>
@@ -386,14 +386,14 @@ export default function DiagnosticQuiz() {
               value={firstName}
               onChange={(e) => setFirstName(e.target.value)}
               placeholder="First name"
-              className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-[#e7e6ee] placeholder:text-[#a3a3a3] focus:outline-none focus:border-[#5e25fa]/60"
+              className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-[#eef4ff] placeholder:text-[#a3a3a3] focus:outline-none focus:border-[#3867c8]/60"
             />
             <input
               type="tel"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="Phone (optional)"
-              className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-[#e7e6ee] placeholder:text-[#a3a3a3] focus:outline-none focus:border-[#5e25fa]/60"
+              className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-[#eef4ff] placeholder:text-[#a3a3a3] focus:outline-none focus:border-[#3867c8]/60"
             />
           </div>
           <input
@@ -402,12 +402,12 @@ export default function DiagnosticQuiz() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="Your best email address"
-            className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-[#e7e6ee] placeholder:text-[#a3a3a3] focus:outline-none focus:border-[#5e25fa]/60"
+            className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-[#eef4ff] placeholder:text-[#a3a3a3] focus:outline-none focus:border-[#3867c8]/60"
           />
           <button
             type="submit"
             disabled={formState === 'loading'}
-            className="bg-[#5e25fa] hover:bg-[#4d1fe0] disabled:opacity-60 text-white font-semibold py-3.5 rounded-full transition-colors mt-1"
+            className="bg-[#3867c8] hover:bg-[#2c52a4] disabled:opacity-60 text-white font-semibold py-3.5 rounded-full transition-colors mt-1"
           >
             {formState === 'loading' ? 'Loading...' : 'Show My Results →'}
           </button>
@@ -455,19 +455,19 @@ export default function DiagnosticQuiz() {
           <div className={`inline-block px-4 py-1.5 rounded-full border text-xs font-bold uppercase tracking-widest mb-4 ${tierConfig.bg} ${tierConfig.color}`}>
             {tierConfig.label}
           </div>
-          <div className="text-7xl font-black text-[#e7e6ee] mb-2">{score}<span className="text-3xl text-[#a3a3a3]">/10</span></div>
-          <h2 className="text-2xl font-bold text-[#e7e6ee] mb-2">{tierConfig.headline}</h2>
+          <div className="text-7xl font-black text-[#eef4ff] mb-2">{score}<span className="text-3xl text-[#a3a3a3]">/10</span></div>
+          <h2 className="text-2xl font-bold text-[#eef4ff] mb-2">{tierConfig.headline}</h2>
           <p className="text-[#a3a3a3] text-sm">{tierConfig.subhead}</p>
         </div>
 
         {/* Insights */}
         {insightIds.length > 0 && (
           <div className="bg-white/4 border border-white/8 rounded-3xl p-6">
-            <h3 className="font-bold text-[#e7e6ee] mb-4">Your top {insightIds.length} gaps</h3>
+            <h3 className="font-bold text-[#eef4ff] mb-4">Your top {insightIds.length} gaps</h3>
             <div className="space-y-3">
               {insightIds.map((id, i) => (
                 <div key={id} className="flex gap-3">
-                  <span className="text-[#5e25fa] font-bold text-sm shrink-0 mt-0.5">#{i + 1}</span>
+                  <span className="text-[#3867c8] font-bold text-sm shrink-0 mt-0.5">#{i + 1}</span>
                   <p className="text-[#a3a3a3] text-sm leading-relaxed">{insights[id]}</p>
                 </div>
               ))}
@@ -476,17 +476,17 @@ export default function DiagnosticQuiz() {
         )}
 
         {/* CTA */}
-        <div className="bg-gradient-to-br from-[#5e25fa]/20 to-[#280aa5]/10 border border-[#5e25fa]/30 rounded-3xl p-8 text-center">
+        <div className="bg-gradient-to-br from-[#6495ed]/20 to-[#2c52a4]/10 border border-[#3867c8]/30 rounded-3xl p-8 text-center">
           {tier === 'scale' && (
             <>
-              <h3 className="font-bold text-[#e7e6ee] mb-2">Ready to flood it with traffic?</h3>
+              <h3 className="font-bold text-[#eef4ff] mb-2">Ready to flood it with traffic?</h3>
               <p className="text-[#a3a3a3] text-sm mb-6">Book a free strategy call and let's build your ads plan.</p>
-              <CalendlyButton className="bg-[#5e25fa] hover:bg-[#4d1fe0] text-white font-semibold px-8 py-3.5 rounded-full transition-colors">
+              <CalendlyButton className="bg-[#3867c8] hover:bg-[#2c52a4] text-white font-semibold px-8 py-3.5 rounded-full transition-colors">
                 Book a Free Strategy Call
               </CalendlyButton>
               <p className="mt-3 text-[#a3a3a3] text-sm">
                 Or{' '}
-                <a href="/ads" className="text-[#e7e6ee]/70 underline underline-offset-2 hover:text-[#e7e6ee]">
+                <a href="/ads" className="text-[#eef4ff]/70 underline underline-offset-2 hover:text-[#eef4ff]">
                   see how we run ads →
                 </a>
               </p>
@@ -494,13 +494,13 @@ export default function DiagnosticQuiz() {
           )}
           {tier === 'growth' && (
             <>
-              <h3 className="font-bold text-[#e7e6ee] mb-2">Your free video audit is coming.</h3>
+              <h3 className="font-bold text-[#eef4ff] mb-2">Your free video audit is coming.</h3>
               <p className="text-[#a3a3a3] text-sm mb-4">
                 Check the email you provided — you'll receive a personal Loom video within 24 hours walking through your specific results and exactly what to fix first.
               </p>
               <p className="text-[#a3a3a3] text-sm">
                 While you wait:{' '}
-                <a href="/system" className="text-[#e7e6ee]/70 underline underline-offset-2 hover:text-[#e7e6ee]">
+                <a href="/system" className="text-[#eef4ff]/70 underline underline-offset-2 hover:text-[#eef4ff]">
                   see how our CRM works →
                 </a>
               </p>
@@ -508,7 +508,7 @@ export default function DiagnosticQuiz() {
           )}
           {tier === 'starter' && (
             <>
-              <h3 className="font-bold text-[#e7e6ee] mb-2">
+              <h3 className="font-bold text-[#eef4ff] mb-2">
                 {isHighRevenue ? 'Book a $299 Strategy Session' : 'Book a Free Strategy Call'}
               </h3>
               <p className="text-[#a3a3a3] text-sm mb-6">
@@ -516,12 +516,12 @@ export default function DiagnosticQuiz() {
                   ? "You're generating revenue but leaving a lot on the table. A focused 60-minute session will build a clear roadmap."
                   : "Let's look at your specific situation and figure out the fastest path forward."}
               </p>
-              <CalendlyButton className="bg-[#5e25fa] hover:bg-[#4d1fe0] text-white font-semibold px-8 py-3.5 rounded-full transition-colors">
+              <CalendlyButton className="bg-[#3867c8] hover:bg-[#2c52a4] text-white font-semibold px-8 py-3.5 rounded-full transition-colors">
                 {isHighRevenue ? 'Book a $299 Strategy Session' : 'Book a Free Strategy Call'}
               </CalendlyButton>
               <p className="mt-3 text-[#a3a3a3] text-sm">
                 Or start with a{' '}
-                <a href="/website" className="text-[#e7e6ee]/70 underline underline-offset-2 hover:text-[#e7e6ee]">
+                <a href="/website" className="text-[#eef4ff]/70 underline underline-offset-2 hover:text-[#eef4ff]">
                   $597 website build →
                 </a>
               </p>

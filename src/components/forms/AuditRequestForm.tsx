@@ -59,8 +59,8 @@ export default function AuditRequestForm({
             <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
           </svg>
         </div>
-        <h3 className="text-xl font-bold text-[#050119] mb-2">Got it — we'll be in touch.</h3>
-        <p className="text-[#6b6b76] text-sm">
+        <h3 className="text-xl font-bold text-[#0f172a] mb-2">Got it — we'll be in touch.</h3>
+        <p className="text-[#64748b] text-sm">
           We'll take a look at your website and reach out personally within a day or two.
         </p>
       </div>
@@ -69,8 +69,8 @@ export default function AuditRequestForm({
 
   return (
     <div className="bg-black/[0.03] border border-black/10 rounded-3xl p-8">
-      <h3 className="text-2xl font-bold text-[#050119] mb-2">{headline}</h3>
-      <p className="text-[#6b6b76] text-sm mb-6">{subhead}</p>
+      <h3 className="text-2xl font-bold text-[#0f172a] mb-2">{headline}</h3>
+      <p className="text-[#64748b] text-sm mb-6">{subhead}</p>
       <form onSubmit={handleSubmit} className="flex flex-col gap-3">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <input
@@ -79,7 +79,7 @@ export default function AuditRequestForm({
             value={firstName}
             onChange={(e) => setFirstName(e.target.value)}
             placeholder="First name"
-            className="bg-white border border-black/15 rounded-xl px-4 py-3 text-sm text-[#050119] placeholder:text-[#6b6b76] focus:outline-none focus:border-[#5e25fa]/60"
+            className="bg-white border border-black/15 rounded-xl px-4 py-3 text-sm text-[#0f172a] placeholder:text-[#64748b] focus:outline-none focus:border-[#3867c8]/60"
           />
           <input
             type="email"
@@ -87,7 +87,7 @@ export default function AuditRequestForm({
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="Your best email"
-            className="bg-white border border-black/15 rounded-xl px-4 py-3 text-sm text-[#050119] placeholder:text-[#6b6b76] focus:outline-none focus:border-[#5e25fa]/60"
+            className="bg-white border border-black/15 rounded-xl px-4 py-3 text-sm text-[#0f172a] placeholder:text-[#64748b] focus:outline-none focus:border-[#3867c8]/60"
           />
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -96,7 +96,7 @@ export default function AuditRequestForm({
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="Phone (optional)"
-            className="bg-white border border-black/15 rounded-xl px-4 py-3 text-sm text-[#050119] placeholder:text-[#6b6b76] focus:outline-none focus:border-[#5e25fa]/60"
+            className="bg-white border border-black/15 rounded-xl px-4 py-3 text-sm text-[#0f172a] placeholder:text-[#64748b] focus:outline-none focus:border-[#3867c8]/60"
           />
           <input
             type="text"
@@ -104,18 +104,18 @@ export default function AuditRequestForm({
             value={websiteUrl}
             onChange={(e) => setWebsiteUrl(e.target.value)}
             placeholder="Your website URL"
-            className="bg-white border border-black/15 rounded-xl px-4 py-3 text-sm text-[#050119] placeholder:text-[#6b6b76] focus:outline-none focus:border-[#5e25fa]/60"
+            className="bg-white border border-black/15 rounded-xl px-4 py-3 text-sm text-[#0f172a] placeholder:text-[#64748b] focus:outline-none focus:border-[#3867c8]/60"
           />
         </div>
         <button
           type="submit"
           disabled={formState === 'loading'}
-          className="w-full bg-[#5e25fa] hover:bg-[#4d1fe0] disabled:opacity-60 text-white font-semibold py-3 rounded-full transition-colors mt-1"
+          className="w-full bg-[#3867c8] hover:bg-[#2c52a4] disabled:opacity-60 text-white font-semibold py-3 rounded-full transition-colors mt-1"
         >
           {formState === 'loading' ? 'Sending...' : context === 'ads-page' ? 'Request My Free Ads Review' : 'Send My Info'}
         </button>
         <FormStatus state={formState} />
-        <p className="text-[#6b6b76] text-xs text-center">Free. No pitch, no pressure — just a real look at your business.</p>
+        <p className="text-[#64748b] text-xs text-center">Free. No pitch, no pressure — just a real look at your business.</p>
       </form>
     </div>
   );

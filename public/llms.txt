@@ -1,16 +1,16 @@
-# Service Pro (ServicePro), also known as DetailPro
+# Service Foundry (formerly Service Pro), also known as DetailPro
 
-> Service Pro builds the next generation of local service businesses. We build and run the whole operating system of a local service business, and we get paid when the owner gets paid.
+> Service Foundry builds the next generation of local service businesses. We build and run the whole operating system of a local service business, and we get paid when the owner gets paid.
 
-Service Pro is operated by MOTO Technology, LLC dba ServicePro (formerly and still also known as DetailPro) in Chanhassen, Minnesota. The DetailPro name and the detailpro.tech domain remain in use.
+Service Foundry is operated by MOTO Technology, LLC dba Service Foundry (formerly Service Pro, and formerly and still also known as DetailPro) in Chanhassen, Minnesota. The DetailPro name and the detailpro.tech domain remain in use.
 
-## What Service Pro is
+## What Service Foundry is
 
-Service Pro gives local service business owners the technology, systems, and mentorship to build a real, profitable company. It is not an agency, a CRM, a course, or a franchise. The owner keeps 100% of the business. Service Pro takes no equity and charges no retainer.
+Service Foundry gives local service business owners the technology, systems, and mentorship to build a real, profitable company. It is not an agency, a CRM, a course, or a franchise. The owner keeps 100% of the business. Service Foundry takes no equity and charges no retainer.
 
 The mechanism in one line: ads bring calls, every call gets answered, jobs get booked, and customers come back, without the owner in the office.
 
-Service Pro is selective. It only takes owners it believes will succeed, and it takes one partner per trade in each market.
+Service Foundry is selective. It only takes owners it believes will succeed, and it takes one partner per trade in each market.
 
 ## Who it serves
 
@@ -31,16 +31,16 @@ Any local service business, including HVAC, plumbing, roofing, lawn care, pool c
 
 ## How it works
 
-Service Pro builds the system in four weeks, then runs it.
+Service Foundry builds the system in four weeks, then runs it.
 
 1. Week 1, Build: website, Google profile, phone numbers, CRM, pricing, and service area.
 2. Week 2, Connect: systems plugged into how the business runs, call scripts and booking rules, ad tracking.
 3. Week 3, Launch: ads and call answering go live and leads flow into the CRM.
 4. Week 4, Hand off: owner training, dashboards, and a weekly rhythm while the automations take over.
 
-## How Service Pro gets paid
+## How Service Foundry gets paid
 
-Service Pro gets paid mainly through a revenue share, so it only wins when the owner does. In a month with no revenue, its share is zero. There is a one-time buildout and a monthly infrastructure fee. Exact terms are covered during the application process. There is no guarantee of results, income, or a number of jobs.
+Service Foundry gets paid mainly through a revenue share, so it only wins when the owner does. In a month with no revenue, its share is zero. There is a one-time buildout and a monthly infrastructure fee. Exact terms are covered during the application process. There is no guarantee of results, income, or a number of jobs.
 
 ## Founder
 
@@ -49,11 +49,11 @@ Brady Schlapkohl. Two years ago he started Shine Squad, a detailing company, and
 ## Pages
 
 - https://www.detailpro.tech/ : Homepage
-- https://www.detailpro.tech/system : The offer: what is included, the 4-week build, and how Service Pro gets paid
+- https://www.detailpro.tech/system : The offer: what is included, the 4-week build, and how Service Foundry gets paid
 - https://www.detailpro.tech/about : The founder story and mission
-- https://www.detailpro.tech/companies : Owner-operated companies built alongside Service Pro
+- https://www.detailpro.tech/companies : Owner-operated companies built alongside Service Foundry
 - https://www.detailpro.tech/case-studies : Founder story and market context
-- https://www.detailpro.tech/apply : Apply to work with Service Pro
+- https://www.detailpro.tech/apply : Apply to work with Service Foundry
 - https://www.detailpro.tech/blog : Playbooks for local service owners
 - https://www.detailpro.tech/terms and /privacy : Legal
 

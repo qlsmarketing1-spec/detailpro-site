@@ -239,11 +239,11 @@ const OBJECTION_COPY: Record<string, string> = {
   push: 'You said you just needed a push — consider this it.',
 };
 
-type Screen = 'intro' | 'branch' | 'question' | 'contact' | 'loading' | 'results';
+type Screen = 'branch' | 'question' | 'contact' | 'loading' | 'results';
 
 export default function ApplyPage() {
   const router = useRouter();
-  const [screen, setScreen] = useState<Screen>('intro');
+  const [screen, setScreen] = useState<Screen>('branch');
   const [qIndex, setQIndex] = useState(0);
   const [answers, setAnswers] = useState<Answers>({});
   const [contact, setContact] = useState({ name: '', email: '', phone: '' });
@@ -335,14 +335,12 @@ export default function ApplyPage() {
   const ruler = screen === 'question' ? { section: QUESTIONS[qIndex].section, index: qIndex, total: TOTAL_STEPS } : null;
 
   return (
-    <QuizShell ticketNumber={ticketNumber} ruler={ruler} below={screen === 'intro' ? <ApplyFAQ /> : null}>
-      {screen === 'intro' && <IntroScreen onStart={() => setScreen('branch')} />}
+    <QuizShell ticketNumber={ticketNumber} ruler={ruler} below={screen === 'branch' ? <ApplyFAQ /> : null}>
       {screen === 'branch' && <BranchScreen onSelect={handleBranchSelect} />}
       {screen === 'question' && (
         <QuestionScreen
           question={QUESTIONS[qIndex]}
           answer={answers[QUESTIONS[qIndex].id]}
-          isFirst={qIndex === 0}
           isLast={qIndex === TOTAL_STEPS - 1}
           onSelect={(opt) => handleSelect(QUESTIONS[qIndex], opt)}
           onBack={back}
@@ -361,7 +359,7 @@ export default function ApplyPage() {
 function ApplyFAQ() {
   return (
     <section aria-labelledby="apply-faq" className="mt-12 w-full max-w-[640px]">
-      <h2 id="apply-faq" className="font-serif text-2xl font-medium text-[#050119] mb-4">Before you apply</h2>
+      <h2 id="apply-faq" className="font-serif text-2xl font-medium text-[#0f172a] mb-4">Before you apply</h2>
       <div className="flex flex-col gap-3">
         {APPLY_FAQS.map((faq) => (
           <FAQItem key={faq.question} question={faq.question} answer={faq.answer} theme="light" />
@@ -374,33 +372,12 @@ function ApplyFAQ() {
 /* ================================================================
    SCREENS
    ================================================================ */
-function IntroScreen({ onStart }: { onStart: () => void }) {
-  return (
-    <div>
-      <span className="qz-intro-badge">Business Match Quiz</span>
-      <h1>Which local service business is actually right for you?</h1>
-      <p>
-        Answer a few honest questions about your skills, your time, and your budget — whether
-        you&apos;re starting from scratch or already running one. At the end, we&apos;ll tell you
-        exactly where you stand and what it would take to have it fully built for you.
-      </p>
-      <ul className="qz-intro-list">
-        <li><span className="qz-n">01</span> Takes about 2 minutes</li>
-        <li><span className="qz-n">02</span> No generic advice — a specific match</li>
-        <li><span className="qz-n">03</span> See real income potential for your match</li>
-      </ul>
-      <button className="qz-btn qz-btn-primary qz-btn-block qz-btn-lg" onClick={onStart}>
-        Start My Business Match →
-      </button>
-    </div>
-  );
-}
-
 function BranchScreen({ onSelect }: { onSelect: (value: 'yes' | 'no') => void }) {
   return (
     <div>
       <div className="qz-eyebrow">Getting Started</div>
-      <h2>Do you currently own or operate a local service business?</h2>
+      <h1>Do you currently own or operate a local service business?</h1>
+      <p>Answer a few quick questions and we&apos;ll tell you exactly where you stand. Takes about 2 minutes.</p>
       <QuizOptionList
         type="single"
         options={[
@@ -415,11 +392,10 @@ function BranchScreen({ onSelect }: { onSelect: (value: 'yes' | 'no') => void })
 }
 
 function QuestionScreen({
-  question, answer, isFirst, isLast, onSelect, onBack, onNext,
+  question, answer, isLast, onSelect, onBack, onNext,
 }: {
   question: QuizQuestion;
   answer: string | string[] | undefined;
-  isFirst: boolean;
   isLast: boolean;
   onSelect: (opt: QuizOption) => void;
   onBack: () => void;
@@ -435,9 +411,7 @@ function QuestionScreen({
       {question.sub && <p className="qz-sub-note">{question.sub}</p>}
       <QuizOptionList type={question.type} options={question.options} isSelected={isSelected} onToggle={onSelect} />
       <div className="qz-btn-row">
-        {!isFirst && (
-          <button className="qz-btn qz-btn-ghost" onClick={onBack}>← Back</button>
-        )}
+        <button className="qz-btn qz-btn-ghost" onClick={onBack}>← Back</button>
         {question.type === 'multi' && (
           <button className="qz-btn qz-btn-primary" disabled={!hasSelection} onClick={onNext}>
             {isLast ? 'See My Match →' : 'Next →'}

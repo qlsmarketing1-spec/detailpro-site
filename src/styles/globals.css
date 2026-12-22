@@ -2,10 +2,12 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
-  --color-violet: #5e25fa;
-  --color-violet-dark: #280aa5;
-  --color-midnight: #050119;
-  --color-fog: #e7e6ee;
+  /* Brand color system v2 (cornflower), Dec 2026 */
+  --color-cornflower: #6495ed; /* logo / primary brand */
+  --color-signal: #3867c8;     /* buttons and links */
+  --color-deep: #2c52a4;       /* hover and active */
+  --color-midnight: #0f172a;   /* dark backgrounds */
+  --color-ice: #eef4ff;        /* light accent backgrounds */
 
   --font-sans: 'IBM Plex Sans', sans-serif;
   --font-serif: 'Newsreader', serif;
@@ -17,17 +19,40 @@
 }
 
 :root {
-  --automation-violet: #5e25fa;
-  --deep-workflow: #280aa5;
-  --midnight-stack: #050119;
-  --signal-fog: #e7e6ee;
+  --gradient-brand: linear-gradient(135deg, #6495ed 0%, #3867c8 55%, #2c52a4 100%);
+  --gradient-night: radial-gradient(120% 90% at 85% 0%, rgba(56,103,200,0.55) 0%, rgba(15,23,42,0) 60%), #0f172a;
+  --gradient-ice: linear-gradient(180deg, #ffffff 0%, #eef4ff 100%);
+  --gradient-text: linear-gradient(90deg, #6495ed 0%, #3867c8 100%);
+}
+
+/* Brand gradients */
+@utility bg-brand-gradient { background-image: var(--gradient-brand); }
+@utility bg-night { background: var(--gradient-night); }
+@utility bg-ice-wash { background-image: var(--gradient-ice); }
+@utility text-brand-gradient {
+  background-image: linear-gradient(90deg, #6495ed 0%, #3867c8 60%, #2c52a4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+/* Primary CTA: gradient that slides to Deep Blue on hover/press */
+@utility btn-brand {
+  background-color: #3867c8;
+  background-image: linear-gradient(135deg, #6495ed 0%, #3867c8 45%, #2c52a4 100%);
+  background-size: 220% 220%;
+  background-position: 0% 0%;
+  transition-property: background-position, transform, box-shadow;
+  transition-duration: 400ms;
+  &:hover, &:active { background-position: 100% 100%; }
 }
 
 /* Custom scrollbar */
 ::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: #050119; }
-::-webkit-scrollbar-thumb { background: #280aa5; border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: #5e25fa; }
+::-webkit-scrollbar-track { background: #0f172a; }
+::-webkit-scrollbar-thumb { background: #2c52a4; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #3867c8; }
 
 /* Animations */
 @keyframes rotate-slow {
@@ -48,8 +73,8 @@
 }
 @keyframes flow-inward {
   0% { stroke-dashoffset: 100; opacity: 0; }
-  20% { opacity: 1; stroke: #5e25fa; }
-  80% { opacity: 1; stroke: #5e25fa; }
+  20% { opacity: 1; stroke: #3867c8; }
+  80% { opacity: 1; stroke: #3867c8; }
   100% { stroke-dashoffset: 0; opacity: 0; }
 }
 @keyframes feed-in {
@@ -143,7 +168,7 @@
 /* Article content styling */
 .article-content { font-size: 1.125rem; line-height: 1.8; }
 .article-content h1, .article-content h2, .article-content h3, .article-content h4 {
-  color: #e7e6ee !important; font-weight: 700 !important;
+  color: #eef4ff !important; font-weight: 700 !important;
   margin-top: 3rem !important; margin-bottom: 1.5rem !important;
 }
 .article-content h1 { font-size: 2.5rem !important; }
@@ -154,14 +179,14 @@
   margin-bottom: 2rem !important; padding-left: 1.5rem !important;
 }
 .article-content li { margin-bottom: 0.75rem !important; }
-.article-content strong { color: #e7e6ee !important; font-weight: 600 !important; }
-.article-content a { color: #5e25fa !important; text-decoration: underline !important; }
-.article-content a:hover { color: #7c4dff !important; }
+.article-content strong { color: #eef4ff !important; font-weight: 600 !important; }
+.article-content a { color: #3867c8 !important; text-decoration: underline !important; }
+.article-content a:hover { color: #2c52a4 !important; }
 .article-content blockquote {
-  border-left: 4px solid #5e25fa; padding-left: 1.5rem;
+  border-left: 4px solid #3867c8; padding-left: 1.5rem;
   font-style: italic; margin: 2rem 0; color: #d1d1d1;
 }
 .article-content table { width: 100%; border-collapse: collapse; margin: 2rem 0; }
-.article-content th { background: #5e25fa22; color: #e7e6ee; font-weight: 600; text-align: left; padding: 0.75rem 1rem; border: 1px solid #ffffff18; }
+.article-content th { background: #3867c822; color: #eef4ff; font-weight: 600; text-align: left; padding: 0.75rem 1rem; border: 1px solid #ffffff18; }
 .article-content td { padding: 0.75rem 1rem; border: 1px solid #ffffff18; color: #a3a3a3; }
 .article-content tr:nth-child(even) td { background: #ffffff06; }

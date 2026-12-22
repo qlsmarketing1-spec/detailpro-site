@@ -4,7 +4,7 @@ import Reveal from '@/components/ui/Reveal';
 
 type IndustryTile = {
   label: string;
-  /** Omit to render the violet gradient placeholder. */
+  /** Omit to render the brand gradient placeholder. */
   image?: string;
   alt: string;
   /** Optional case-study link. When set, the whole tile becomes a link. */
@@ -34,7 +34,7 @@ const PHOTO_TILES: IndustryTile[] = [
   },
 ];
 
-const TILE_CLASS = 'relative block aspect-[3/4] rounded-3xl overflow-hidden group transition-shadow duration-300 hover:shadow-xl hover:shadow-[#050119]/10';
+const TILE_CLASS = 'relative block aspect-[3/4] rounded-3xl overflow-hidden group transition-shadow duration-300 hover:shadow-xl hover:shadow-[#0f172a]/10';
 
 function TileInner({ tile }: { tile: IndustryTile }) {
   return (
@@ -48,11 +48,11 @@ function TileInner({ tile }: { tile: IndustryTile }) {
           className="object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.03]"
         />
       ) : (
-        <div role="img" aria-label={tile.alt} className="absolute inset-0 bg-gradient-to-br from-[#5e25fa] via-[#280aa5] to-[#050119]">
+        <div role="img" aria-label={tile.alt} className="absolute inset-0 bg-gradient-to-br from-[#6495ed] via-[#2c52a4] to-[#0f172a]">
           <div className="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-white/10 blur-2xl" />
         </div>
       )}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#050119]/85 via-[#050119]/10 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a]/85 via-[#0f172a]/10 to-transparent" />
       <p className="absolute bottom-4 left-4 right-4 text-white font-bold text-base md:text-lg leading-tight">
         {tile.label}
       </p>
@@ -65,8 +65,8 @@ export default function IndustriesSection() {
     <section className="py-24 px-6 bg-white">
       <div className="max-w-6xl mx-auto">
         <Reveal className="text-center mb-14">
-          <p className="text-[#5e25fa] font-semibold uppercase tracking-widest text-sm mb-4">Who We Help</p>
-          <h2 className="font-serif text-3xl md:text-4xl xl:text-[44px] font-medium text-[#050119] leading-[1.15] tracking-tight">
+          <p className="text-[#3867c8] font-semibold uppercase tracking-widest text-sm mb-4">Who We Help</p>
+          <h2 className="font-serif text-3xl md:text-4xl xl:text-[44px] font-medium text-[#0f172a] leading-[1.15] tracking-tight">
             Built for businesses like yours.
           </h2>
         </Reveal>
@@ -90,9 +90,9 @@ export default function IndustriesSection() {
           <Reveal delay={PHOTO_TILES.length * 80} className="col-span-2 md:col-span-1">
             <Link
               href="/companies"
-              className="relative aspect-[3/1] md:aspect-[3/4] rounded-3xl overflow-hidden bg-[#050119] flex flex-col items-center justify-center text-center p-4 hover:bg-[#050119]/90 transition-all duration-300 hover:shadow-xl hover:shadow-[#050119]/10 group"
+              className="relative aspect-[3/1] md:aspect-[3/4] rounded-3xl overflow-hidden bg-[#0f172a] flex flex-col items-center justify-center text-center p-4 hover:bg-[#0f172a]/90 transition-all duration-300 hover:shadow-xl hover:shadow-[#0f172a]/10 group"
             >
-              <div className="w-9 h-9 rounded-full border border-white/25 flex items-center justify-center mb-3 group-hover:border-[#5e25fa] transition-colors">
+              <div className="w-9 h-9 rounded-full border border-white/25 flex items-center justify-center mb-3 group-hover:border-[#3867c8] transition-colors">
                 <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                 </svg>

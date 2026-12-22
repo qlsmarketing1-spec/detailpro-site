@@ -53,11 +53,11 @@ export default function SolutionSection() {
     <section className="py-24 px-6 bg-white">
       <div className="max-w-6xl mx-auto">
         <Reveal className="text-center mb-14">
-          <p className="text-[#5e25fa] font-semibold uppercase tracking-widest text-sm mb-4">What You Get</p>
-          <h2 className="font-serif text-3xl md:text-4xl xl:text-[44px] font-medium text-[#050119] leading-[1.15] tracking-tight mb-5">
+          <p className="text-[#3867c8] font-semibold uppercase tracking-widest text-sm mb-4">What You Get</p>
+          <h2 className="font-serif text-3xl md:text-4xl xl:text-[44px] font-medium text-[#0f172a] leading-[1.15] tracking-tight mb-5">
             Everything a modern local service business runs on.
           </h2>
-          <p className="text-[#6b6b76] text-lg leading-relaxed max-w-2xl mx-auto">
+          <p className="text-[#64748b] text-lg leading-relaxed max-w-2xl mx-auto">
             We bring the technology, systems, and mentorship. You build the company.
           </p>
         </Reveal>
@@ -65,14 +65,14 @@ export default function SolutionSection() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {ITEMS.map((item, i) => (
             <Reveal key={item.title} delay={(i % 3) * 90} className="h-full">
-              <div className="h-full bg-white border border-black/10 rounded-3xl p-7 transition-all duration-300 hover:border-[#5e25fa]/30 hover:shadow-lg hover:shadow-[#5e25fa]/5 motion-safe:hover:-translate-y-1">
-                <div className="w-11 h-11 bg-[#5e25fa]/10 rounded-2xl flex items-center justify-center mb-5">
-                  <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5 text-[#5e25fa]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <div className="h-full bg-white border border-black/10 rounded-3xl p-7 transition-all duration-300 hover:border-[#3867c8]/30 hover:shadow-lg hover:shadow-[#3867c8]/5 motion-safe:hover:-translate-y-1">
+                <div className="w-11 h-11 bg-[#3867c8]/10 rounded-2xl flex items-center justify-center mb-5">
+                  <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5 text-[#3867c8]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     {item.icon}
                   </svg>
                 </div>
-                <h3 className="text-lg font-bold text-[#050119] mb-2">{item.title}</h3>
-                <p className="text-[#6b6b76] text-sm leading-relaxed">{item.desc}</p>
+                <h3 className="text-lg font-bold text-[#0f172a] mb-2">{item.title}</h3>
+                <p className="text-[#64748b] text-sm leading-relaxed">{item.desc}</p>
               </div>
             </Reveal>
           ))}

@@ -20,42 +20,41 @@ const newsreader = Newsreader({
 });
 
 const SITE_URL = 'https://www.detailpro.tech';
-const DEFAULT_TITLE = 'Service Pro | Building the Next Generation of Local Service Businesses';
+const DEFAULT_TITLE = 'Service Foundry | Building the Next Generation of Local Service Businesses';
 const DEFAULT_DESCRIPTION =
-  'Service Pro builds and runs the whole operating system of a local service business: ads, 24/7 call answering, booking, and follow-up. You keep 100% of your business, and we get paid when you get paid.';
+  'Service Foundry builds and runs the whole operating system of a local service business: ads, 24/7 call answering, booking, and follow-up. You keep 100% of your business. No equity.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: DEFAULT_TITLE,
-    template: '%s | Service Pro',
+    template: '%s | Service Foundry',
   },
   description: DEFAULT_DESCRIPTION,
-  applicationName: 'Service Pro',
+  applicationName: 'Service Foundry',
   keywords: [
     'local service business',
     'start a local service business',
     'home service business growth',
     'AI call answering for contractors',
     'local service business systems',
-    'service business revenue share',
   ],
   alternates: {
     canonical: `${SITE_URL}/`,
   },
   openGraph: {
     type: 'website',
-    siteName: 'Service Pro',
+    siteName: 'Service Foundry',
     url: SITE_URL,
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
-    images: [{ url: '/og/default.jpg', width: 1200, height: 630, alt: 'Service Pro: building the next generation of local service businesses' }],
+    images: [{ url: '/og/default-foundry.jpg', width: 1200, height: 630, alt: 'Service Foundry: building the next generation of local service businesses' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
-    images: ['/og/default.jpg'],
+    images: ['/og/default-foundry.jpg'],
   },
 };
 
@@ -63,11 +62,11 @@ const organizationJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   '@id': `${SITE_URL}/#organization`,
-  name: 'Service Pro',
-  alternateName: ['ServicePro', 'DetailPro'],
+  name: 'Service Foundry',
+  alternateName: ['Service Pro', 'ServicePro', 'DetailPro'],
   legalName: 'MOTO Technology, LLC',
   url: SITE_URL,
-  logo: `${SITE_URL}/images/logos/service-pro-logo.webp`,
+  logo: `${SITE_URL}/images/logos/service-foundry-logo.webp`,
   description: DEFAULT_DESCRIPTION,
   email: 'info@detailpro.tech',
   founder: { '@id': `${SITE_URL}/about#brady-schlapkohl` },
@@ -91,8 +90,8 @@ const websiteJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   '@id': `${SITE_URL}/#website`,
-  name: 'Service Pro',
-  alternateName: 'DetailPro',
+  name: 'Service Foundry',
+  alternateName: ['Service Pro', 'DetailPro'],
   url: SITE_URL,
   publisher: { '@id': `${SITE_URL}/#organization` },
 };
@@ -115,7 +114,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
       </head>
-      <body className="bg-[#050119] text-[#e7e6ee] antialiased overflow-x-hidden selection:bg-[#5e25fa] selection:text-[#e7e6ee] font-sans">
+      <body className="bg-[#0f172a] text-[#eef4ff] antialiased overflow-x-hidden selection:bg-[#3867c8] selection:text-[#eef4ff] font-sans">
         {children}
         <AnalyticsListeners />
         <Script

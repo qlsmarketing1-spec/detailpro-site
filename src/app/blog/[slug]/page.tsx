@@ -81,11 +81,11 @@ export default async function BlogPostPage({ params }: Props) {
     description: post.description,
     image: post.image,
     datePublished: post.publishDate,
-    author: { '@type': 'Organization', name: 'Service Pro' },
+    author: { '@type': 'Organization', name: 'Service Foundry' },
     publisher: {
       '@type': 'Organization',
-      name: 'Service Pro',
-      logo: { '@type': 'ImageObject', url: 'https://www.detailpro.tech/images/logos/service-pro-logo.webp' },
+      name: 'Service Foundry',
+      logo: { '@type': 'ImageObject', url: 'https://www.detailpro.tech/images/logos/service-foundry-logo.webp' },
     },
     mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
   };
@@ -99,20 +99,20 @@ export default async function BlogPostPage({ params }: Props) {
       <main className="max-w-3xl mx-auto px-4 py-24">
         <article>
           {/* Category badge */}
-          <span className="inline-block bg-[#5e25fa]/20 text-[#5e25fa] text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full mb-4">
+          <span className="inline-block bg-[#3867c8]/20 text-[#3867c8] text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full mb-4">
             {post.category}
           </span>
 
           {/* Title */}
-          <h1 className="text-3xl md:text-5xl font-bold text-[#e7e6ee] mb-6 leading-tight">{post.title}</h1>
+          <h1 className="text-3xl md:text-5xl font-bold text-[#eef4ff] mb-6 leading-tight">{post.title}</h1>
 
           {/* Author row */}
           <div className="flex items-center gap-3 mb-8 pb-8 border-b border-white/10">
-            <div className="w-10 h-10 bg-[#5e25fa] rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0">
+            <div className="w-10 h-10 bg-[#3867c8] rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0">
               SP
             </div>
             <div>
-              <p className="text-[#e7e6ee] font-semibold text-sm">Service Pro Team · Blog</p>
+              <p className="text-[#eef4ff] font-semibold text-sm">Service Foundry Team · Blog</p>
               <p className="text-[#a3a3a3] text-xs">
                 {new Date(post.publishDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })} · {post.readTime} read
               </p>
@@ -139,11 +139,11 @@ export default async function BlogPostPage({ params }: Props) {
           {/* FAQ Section */}
           {post.faq.length > 0 && (
             <section className="mt-16 pt-12 border-t border-white/10">
-              <h2 className="text-2xl font-bold text-[#e7e6ee] mb-8">Frequently Asked Questions</h2>
+              <h2 className="text-2xl font-bold text-[#eef4ff] mb-8">Frequently Asked Questions</h2>
               <div className="flex flex-col gap-6">
                 {post.faq.map((item, i) => (
                   <div key={i} className="border border-white/10 rounded-xl p-6">
-                    <h3 className="text-[#e7e6ee] font-semibold text-lg mb-3">{item.question}</h3>
+                    <h3 className="text-[#eef4ff] font-semibold text-lg mb-3">{item.question}</h3>
                     <p className="text-[#a3a3a3] leading-relaxed">{item.answer}</p>
                   </div>
                 ))}

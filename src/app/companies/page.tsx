@@ -7,15 +7,15 @@ import CompanyShowcase from '@/components/companies/CompanyShowcase';
 export const metadata: Metadata = {
   title: 'Companies',
   description:
-    'The owner-operated local service businesses Service Pro builds alongside: Shine Squad, Reset Auto Detailing, Gallatin Shrimp Co., and Velocity Car Detailing.',
+    'The owner-operated local service businesses Service Foundry builds alongside: Shine Squad, Reset Auto Detailing, Gallatin Shrimp Co., and Velocity Car Detailing.',
   alternates: { canonical: 'https://www.detailpro.tech/companies' },
   openGraph: {
-    title: 'Companies | Service Pro',
-    description: 'The owner-operated local service businesses Service Pro builds alongside: Shine Squad, Reset Auto Detailing, Gallatin Shrimp Co., and Velocity Car Detailing.',
+    title: 'Companies | Service Foundry',
+    description: 'The owner-operated local service businesses Service Foundry builds alongside: Shine Squad, Reset Auto Detailing, Gallatin Shrimp Co., and Velocity Car Detailing.',
     url: 'https://www.detailpro.tech/companies',
-    images: ['/og/companies.jpg'],
+    images: ['/og/companies-foundry.jpg'],
   },
-  twitter: { card: 'summary_large_image', images: ['/og/companies.jpg'] },
+  twitter: { card: 'summary_large_image', images: ['/og/companies-foundry.jpg'] },
 };
 
 const COMPANIES = [

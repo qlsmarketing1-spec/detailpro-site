@@ -25,9 +25,9 @@ export default function QuizShell({ ticketNumber, ruler, children, below }: Quiz
         <div className="qz-masthead">
           <Link href="/" className="flex items-center">
             <Image
-              src="/images/logos/service-pro-icon.webp"
-              alt="Service Pro"
-              width={38}
+              src="/images/logos/service-foundry-icon.webp"
+              alt="Service Foundry"
+              width={45}
               height={29}
               priority
             />
@@ -54,7 +54,7 @@ export default function QuizShell({ ticketNumber, ruler, children, below }: Quiz
         {below}
 
         <div className="qz-footer-note">
-          © {new Date().getFullYear()} Service Pro — this takes about 2 minutes.
+          © {new Date().getFullYear()} Service Foundry — this takes about 2 minutes.
         </div>
       </div>
     </div>

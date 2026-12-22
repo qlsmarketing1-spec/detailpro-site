@@ -5,6 +5,8 @@ const nextConfig = {
       { source: '/ads', destination: '/system', permanent: true },
       { source: '/partners', destination: '/system', permanent: false },
       { source: '/website', destination: '/', permanent: true },
+      { source: '/industries/auto-detailing', destination: '/industries/car-detailing', permanent: true },
+      { source: '/industries/auto-detailing/:path*', destination: '/industries/car-detailing/:path*', permanent: true },
     ];
   },
   images: {

@@ -11,15 +11,15 @@ export default function PrivacyPage() {
     <>
       <Navbar />
       <main className="max-w-4xl mx-auto px-4 py-24">
-        <h1 className="text-4xl font-bold text-[#e7e6ee] mb-4">Privacy Policy</h1>
+        <h1 className="text-4xl font-bold text-[#eef4ff] mb-4">Privacy Policy</h1>
         <p className="text-[#a3a3a3] mb-12">Effective Date: September 29, 2026</p>
 
         <div className="article-content text-[#a3a3a3] space-y-8">
           <p>
-            MOTO Technology, LLC dba ServicePro (&ldquo;ServicePro,&rdquo; which includes the business and platforms that operate under the names ServicePro, Service Pro, and DetailPro; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) operates the website detailpro.tech and provides the ServicePro and DetailPro platforms and related services. ServicePro is the current name of the business formerly and still also known as DetailPro, and this Privacy Policy covers both. This Privacy Policy explains how we collect, use, disclose, and protect your information when you use our website and services.
+            MOTO Technology, LLC dba Service Foundry (&ldquo;Service Foundry,&rdquo; which includes the business and platforms that operate under the names Service Foundry, ServicePro, Service Pro, and DetailPro; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) operates the website detailpro.tech and provides the Service Foundry and DetailPro platforms and related services. Service Foundry is the current name of the business formerly known as Service Pro and formerly and still also known as DetailPro, and this Privacy Policy covers all of these names. This Privacy Policy explains how we collect, use, disclose, and protect your information when you use our website and services.
           </p>
           <p>
-            By using ServicePro or DetailPro, you agree to the collection and use of information as described in this Privacy Policy. If you do not agree with these practices, please do not use our services.
+            By using Service Foundry or DetailPro, you agree to the collection and use of information as described in this Privacy Policy. If you do not agree with these practices, please do not use our services.
           </p>
 
           <section>
@@ -108,7 +108,7 @@ export default function PrivacyPage() {
           <section>
             <h2>9. International Users</h2>
             <p>
-              ServicePro and DetailPro are operated from the United States. If you are accessing our services from outside the United States, please be aware that your information may be transferred to, stored, and processed in the United States, where data protection laws may differ from those in your country.
+              Service Foundry and DetailPro are operated from the United States. If you are accessing our services from outside the United States, please be aware that your information may be transferred to, stored, and processed in the United States, where data protection laws may differ from those in your country.
             </p>
           </section>
 
@@ -123,7 +123,7 @@ export default function PrivacyPage() {
             <h2>11. Contact Us</h2>
             <p>If you have questions about this Privacy Policy or our privacy practices, please contact us at:</p>
             <p>
-              MOTO Technology, LLC dba ServicePro (also known as DetailPro)<br />
+              MOTO Technology, LLC dba Service Foundry (formerly Service Pro, also known as DetailPro)<br />
               6925 Lake Harrison Circle<br />
               Chanhassen, MN 55317<br />
               Email: info@detailpro.tech

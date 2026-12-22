@@ -7,11 +7,11 @@ export default function LegacyToolsSection() {
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 xl:gap-16 items-center">
         {/* Text */}
         <Reveal>
-          <p className="text-[#5e25fa] font-semibold uppercase tracking-widest text-sm mb-4">Our Mission</p>
-          <h2 className="font-serif text-3xl md:text-4xl xl:text-[44px] font-medium text-[#050119] leading-[1.15] tracking-tight mb-6">
+          <p className="text-[#3867c8] font-semibold uppercase tracking-widest text-sm mb-4">Our Mission</p>
+          <h2 className="font-serif text-3xl md:text-4xl xl:text-[44px] font-medium text-[#0f172a] leading-[1.15] tracking-tight mb-6">
             There are millions to be made in your hometown.
           </h2>
-          <div className="space-y-4 text-[#6b6b76] text-lg leading-relaxed max-w-lg">
+          <div className="space-y-4 text-[#64748b] text-lg leading-relaxed max-w-lg">
             <p>
               Local service is one of the most overlooked paths to building wealth, and the
               industry is changing fast.
@@ -21,16 +21,16 @@ export default function LegacyToolsSection() {
               don&apos;t make it to year five.
             </p>
             <p>
-              Service Pro exists to take the risk out of starting and scaling a local service
+              Service Foundry exists to take the risk out of starting and scaling a local service
               business. We bring the technology, systems, and mentorship. You build the company.
             </p>
-            <p className="text-[#050119] font-medium">One market. Then another. Then another.</p>
+            <p className="text-[#0f172a] font-medium">One market. Then another. Then another.</p>
           </div>
         </Reveal>
 
         {/* Photo */}
         <Reveal delay={120} className="relative">
-          <div className="absolute -inset-3 bg-gradient-to-br from-[#5e25fa]/20 via-[#280aa5]/10 to-transparent rounded-[2rem] blur-xl" />
+          <div className="absolute -inset-3 bg-gradient-to-br from-[#6495ed]/20 via-[#3867c8]/10 to-transparent rounded-[2rem] blur-xl" />
           <div className="relative rounded-[2rem] overflow-hidden border border-black/10 shadow-xl shadow-black/5">
             <Image
               src="/images/clients/shine-squad/shine-squad-technicians-detailing-cars-a-frame-sign.webp"

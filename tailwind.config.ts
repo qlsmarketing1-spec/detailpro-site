@@ -10,9 +10,11 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        violet: { DEFAULT: '#5e25fa', dark: '#280aa5' },
-        midnight: '#050119',
-        fog: '#e7e6ee',
+        cornflower: '#6495ed',
+        signal: '#3867c8',
+        deep: '#2c52a4',
+        midnight: '#0f172a',
+        ice: '#eef4ff',
       },
       fontFamily: {
         sans: ['IBM Plex Sans', 'sans-serif'],

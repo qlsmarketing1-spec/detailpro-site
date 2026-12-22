@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { labelAnswers } from '@/lib/apply-answers';
 import QuizShell from '@/components/quiz/QuizShell';
 import QuizOptionList, { QuizOption } from '@/components/quiz/QuizOptionList';
@@ -34,7 +35,7 @@ const QUESTIONS: QuizQuestion[] = [
     { value: 'cleaning', label: 'Cleaning' },
     { value: 'pest', label: 'Pest Control' },
     { value: 'handyman', label: 'Handyman Services' },
-    { value: 'other', label: 'Other' },
+    { value: 'other', label: 'Other', freeText: true },
   ]},
   { id: 'e2', section: 'Your Business', text: 'What is your current monthly recurring revenue (MRR)?', type: 'single', options: [
     { value: 'a', label: '$0–$5k/mo' },
@@ -124,6 +125,7 @@ type Answers = Record<string, string | string[] | undefined>;
 type Screen = 'question' | 'contact' | 'loading' | 'confirmation';
 
 export default function ApplyExistingPage() {
+  const router = useRouter();
   const [screen, setScreen] = useState<Screen>('question');
   const [qIndex, setQIndex] = useState(0);
   const [answers, setAnswers] = useState<Answers>({});
@@ -136,7 +138,7 @@ export default function ApplyExistingPage() {
   function handleSelect(q: QuizQuestion, opt: QuizOption) {
     if (q.type === 'single') {
       setAnswers((prev) => ({ ...prev, [q.id]: opt.value }));
-      setTimeout(advance, 220);
+      if (!opt.freeText) setTimeout(advance, 220);
     } else {
       setAnswers((prev) => {
         const cur = (prev[q.id] as string[]) || [];
@@ -163,6 +165,7 @@ export default function ApplyExistingPage() {
 
   function back() {
     if (qIndex > 0) setQIndex((i) => i - 1);
+    else router.push('/apply');
   }
 
   async function submitLead() {
@@ -176,7 +179,10 @@ export default function ApplyExistingPage() {
           path: 'existing',
           contact,
           answers: { ...answers, why: contact.why },
-          answerLabels: labelAnswers(QUESTIONS, answers),
+          answerLabels: labelAnswers(QUESTIONS, answers).map((l) => {
+            const typed = (answers[`${l.id}_other`] as string | undefined)?.trim();
+            return typed && answers[l.id] === 'other' ? { ...l, answer: `Other: ${typed}` } : l;
+          }),
           why: contact.why,
           email: contact.email,
           name: contact.name,
@@ -205,7 +211,8 @@ export default function ApplyExistingPage() {
         <QuestionScreen
           question={QUESTIONS[qIndex]}
           answer={answers[QUESTIONS[qIndex].id]}
-          isFirst={qIndex === 0}
+          otherText={(answers[`${QUESTIONS[qIndex].id}_other`] as string) || ''}
+          onOtherText={(text) => setAnswers((prev) => ({ ...prev, [`${QUESTIONS[qIndex].id}_other`]: text }))}
           isLast={qIndex === TOTAL_STEPS - 1}
           onSelect={(opt) => handleSelect(QUESTIONS[qIndex], opt)}
           onBack={back}
@@ -222,11 +229,12 @@ export default function ApplyExistingPage() {
 }
 
 function QuestionScreen({
-  question, answer, isFirst, isLast, onSelect, onBack, onNext,
+  question, answer, otherText, onOtherText, isLast, onSelect, onBack, onNext,
 }: {
   question: QuizQuestion;
   answer: string | string[] | undefined;
-  isFirst: boolean;
+  otherText: string;
+  onOtherText: (text: string) => void;
   isLast: boolean;
   onSelect: (opt: QuizOption) => void;
   onBack: () => void;
@@ -234,15 +242,35 @@ function QuestionScreen({
 }) {
   const isSelected = (value: string) => (question.type === 'single' ? answer === value : ((answer as string[]) || []).includes(value));
   const hasSelection = question.type === 'multi' && Array.isArray(answer) && answer.length > 0;
+  const freeTextSelected = question.type === 'single' && question.options.some((o) => o.freeText && o.value === answer);
+  const canContinueFreeText = otherText.trim().length > 0;
 
   return (
     <div>
       <div className="qz-eyebrow">{question.section}</div>
       <h2>{question.text}</h2>
       <QuizOptionList type={question.type} options={question.options} isSelected={isSelected} onToggle={onSelect} />
+      {freeTextSelected && (
+        <div className="qz-field" style={{ marginTop: 14 }}>
+          <label htmlFor={`${question.id}-other`}>Tell us what your business does</label>
+          <input
+            id={`${question.id}-other`}
+            type="text"
+            autoFocus
+            maxLength={80}
+            placeholder="e.g. Fencing, Garage Door Repair"
+            value={otherText}
+            onChange={(e) => onOtherText(e.target.value)}
+            onKeyDown={(e) => { if (e.key === 'Enter' && canContinueFreeText) onNext(); }}
+          />
+        </div>
+      )}
       <div className="qz-btn-row">
-        {!isFirst && (
-          <button className="qz-btn qz-btn-ghost" onClick={onBack}>← Back</button>
+        <button className="qz-btn qz-btn-ghost" onClick={onBack}>← Back</button>
+        {freeTextSelected && (
+          <button className="qz-btn qz-btn-primary" disabled={!canContinueFreeText} onClick={onNext}>
+            Next →
+          </button>
         )}
         {question.type === 'multi' && (
           <button className="qz-btn qz-btn-primary" disabled={!hasSelection} onClick={onNext}>
@@ -282,7 +310,7 @@ function ContactScreen({
         <input id="phone" type="tel" value={contact.phone} onChange={(e) => setContact((c) => ({ ...c, phone: e.target.value }))} />
       </div>
       <div className="qz-field">
-        <label htmlFor="why">Why are you interested in Service Pro? (optional)</label>
+        <label htmlFor="why">Why are you interested in Service Foundry? (optional)</label>
         <textarea id="why" value={contact.why} onChange={(e) => setContact((c) => ({ ...c, why: e.target.value }))} />
       </div>
 
@@ -299,22 +327,23 @@ function LoadingScreen() {
     <div className="qz-loading-wrap">
       <div className="qz-stamp-spin" />
       <h3>Reviewing your answers…</h3>
-      <p>Lining up where Service Pro plugs into your business.</p>
+      <p>Lining up where Service Foundry plugs into your business.</p>
     </div>
   );
 }
 
 function ConfirmationScreen({ answers, name }: { answers: Answers; name: string }) {
-  const trade = TRADE_LABELS[answers.e1 as string] || 'service';
+  const typedTrade = answers.e1 === 'other' ? (answers.e1_other as string | undefined)?.trim().toLowerCase().replace(/\s*(business|company)$/, '') : undefined;
+  const trade = typedTrade || TRADE_LABELS[answers.e1 as string] || 'service';
   const interest = answers.e13;
   const objSelected = (answers.e12 as string[]) || [];
   const vacationAnswer = answers.e9;
 
   let headline = "Let's map out your system.";
-  let body = `We'll walk through exactly how Service Pro plugs into your ${trade} business and where the biggest gaps are.`;
+  let body = `We'll walk through exactly how Service Foundry plugs into your ${trade} business and where the biggest gaps are.`;
   if (interest === 'extreme') {
     headline = "You're ready. Let's build it.";
-    body = `Book your free strategy call — we'll map out exactly how Service Pro plugs into your ${trade} business.`;
+    body = `Book your free strategy call — we'll map out exactly how Service Foundry plugs into your ${trade} business.`;
   } else if (interest === 'unsure') {
     headline = "Let's talk through your questions.";
     body = 'No pressure — book a free call and we\'ll answer everything before you decide on anything.';
@@ -328,7 +357,7 @@ function ConfirmationScreen({ answers, name }: { answers: Answers; name: string 
       {vacationAnswer === 'stops' && (
         <div className="qz-license-note">
           You told us the business basically stops without you — that&apos;s exactly the kind of
-          owner-dependency Service Pro is built to remove.
+          owner-dependency Service Foundry is built to remove.
         </div>
       )}
 

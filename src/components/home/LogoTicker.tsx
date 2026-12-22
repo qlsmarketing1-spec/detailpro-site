@@ -16,7 +16,7 @@ const tickerItems = [...shops, ...shops, ...shops];
 export default function LogoTicker() {
   return (
     <section className="pb-16 pt-0 overflow-hidden relative">
-      <p className="text-center text-[#6b6b76] text-xs uppercase tracking-[0.25em] mb-8">
+      <p className="text-center text-[#64748b] text-xs uppercase tracking-[0.25em] mb-8">
         Used by high-growth local service businesses
       </p>
       <div className="relative">
@@ -27,7 +27,7 @@ export default function LogoTicker() {
           {tickerItems.map((shop, i) => (
             <span
               key={i}
-              className={`inline-block px-16 text-[#050119]/30 text-3xl hover:text-[#050119]/60 transition-colors ${shop.style}`}
+              className={`inline-block px-16 text-[#0f172a]/30 text-3xl hover:text-[#0f172a]/60 transition-colors ${shop.style}`}
               style={{ fontFamily: shop.style.includes('italic') ? 'serif' : undefined }}
             >
               {shop.name}
