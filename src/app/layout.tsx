@@ -1,20 +1,33 @@
 import type { Metadata } from 'next';
-import { IBM_Plex_Sans, Newsreader } from 'next/font/google';
+import localFont from 'next/font/local';
 import Script from 'next/script';
 import AnalyticsListeners from '@/components/shared/AnalyticsListeners';
 import '@/styles/globals.css';
 
-const ibmPlexSans = IBM_Plex_Sans({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
+// Self-hosted (OFL) so builds never depend on fetching from Google Fonts.
+const ibmPlexSans = localFont({
+  src: [
+    { path: '../assets/fonts/web/ibm-plex-sans-latin-300-normal.woff2', weight: '300', style: 'normal' },
+    { path: '../assets/fonts/web/ibm-plex-sans-latin-400-normal.woff2', weight: '400', style: 'normal' },
+    { path: '../assets/fonts/web/ibm-plex-sans-latin-500-normal.woff2', weight: '500', style: 'normal' },
+    { path: '../assets/fonts/web/ibm-plex-sans-latin-600-normal.woff2', weight: '600', style: 'normal' },
+    { path: '../assets/fonts/web/ibm-plex-sans-latin-700-normal.woff2', weight: '700', style: 'normal' },
+  ],
   variable: '--font-ibm-plex-sans',
   display: 'swap',
 });
 
-const newsreader = Newsreader({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  style: ['normal', 'italic'],
+const newsreader = localFont({
+  src: [
+    { path: '../assets/fonts/web/newsreader-latin-400-normal.woff2', weight: '400', style: 'normal' },
+    { path: '../assets/fonts/web/newsreader-latin-400-italic.woff2', weight: '400', style: 'italic' },
+    { path: '../assets/fonts/web/newsreader-latin-500-normal.woff2', weight: '500', style: 'normal' },
+    { path: '../assets/fonts/web/newsreader-latin-500-italic.woff2', weight: '500', style: 'italic' },
+    { path: '../assets/fonts/web/newsreader-latin-600-normal.woff2', weight: '600', style: 'normal' },
+    { path: '../assets/fonts/web/newsreader-latin-600-italic.woff2', weight: '600', style: 'italic' },
+    { path: '../assets/fonts/web/newsreader-latin-700-normal.woff2', weight: '700', style: 'normal' },
+    { path: '../assets/fonts/web/newsreader-latin-700-italic.woff2', weight: '700', style: 'italic' },
+  ],
   variable: '--font-newsreader',
   display: 'swap',
 });
