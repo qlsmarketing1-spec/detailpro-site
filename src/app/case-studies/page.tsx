@@ -216,6 +216,53 @@ export default function CaseStudiesPage() {
           </div>
         </section>
 
+        {/* ── From the owners: video + messages ── */}
+        <section className="px-6 py-20 md:py-28 border-t border-black/10">
+          <div className="max-w-6xl mx-auto">
+            <Reveal className="max-w-2xl mb-12">
+              <p className={`${KICKER} mb-4`}>From the owners</p>
+              <h2 className="font-serif text-3xl md:text-5xl font-medium text-[#0f172a] leading-[1.1] tracking-tight mb-5">
+                Hear it from the people doing the work.
+              </h2>
+              <p className="text-[#64748b] text-lg leading-relaxed">
+                We sat down with the owner of Liam&apos;s Mobile Detailing to get into the details of how he runs his business.
+              </p>
+            </Reveal>
+
+            <Reveal>
+              <div className={`${FRAME} aspect-video bg-[#0f172a]`}>
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/oW9csm-Rt_Q?rel=0"
+                  title="Getting into the Details with the Owner of Liam's Mobile Detailing"
+                  loading="lazy"
+                  allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                  className="absolute inset-0 w-full h-full border-0"
+                />
+              </div>
+            </Reveal>
+
+            <Reveal className="mt-16 md:mt-20 mb-8 max-w-2xl" delay={80}>
+              <h3 className="font-serif text-2xl md:text-4xl font-medium text-[#0f172a] leading-[1.15] tracking-tight">
+                Behind every message is an owner who bet on themselves.
+              </h3>
+            </Reveal>
+            <Reveal delay={120}>
+              <div className="rounded-[1.75rem] overflow-hidden border border-black/10 shadow-xl shadow-black/5">
+                <Image
+                  src="/images/misc/local-service-owner-testimonials-and-booked-weekend-collage.webp"
+                  alt="Messages from local service owners: a first Nextdoor booking, a site ranked on Google in two weeks, a $1,054 booked Saturday"
+                  width={1182}
+                  height={665}
+                  sizes="(max-width: 1152px) 100vw, 1152px"
+                  className="w-full h-auto"
+                />
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
         {/* ── The loop ── */}
         <section className="px-6 py-20 md:py-24 bg-[#f5f8fe] border-y border-black/10">
           <div className="max-w-6xl mx-auto">
