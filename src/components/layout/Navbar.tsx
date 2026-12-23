@@ -66,7 +66,7 @@ export default function Navbar() {
         {/* Right: hamburger (mobile only), pinned to the edge */}
         <div className="md:hidden absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 flex items-center">
           <button
-            className="md:hidden text-[#0f172a] p-1"
+            className="md:hidden text-[#0f172a] p-2.5 -mr-2.5"
             onClick={() => setMobileOpen((v) => !v)}
             aria-label="Toggle menu"
           >
