@@ -5,9 +5,9 @@ import { Icon } from '@iconify/react';
 
 const SOCIALS = [
   { label: 'Service Foundry on TikTok', href: 'https://www.tiktok.com/@serviceprogrowth', icon: 'ic:baseline-tiktok' },
-  { label: 'Service Foundry on Instagram', href: 'https://www.instagram.com/serviceprogrowth/', icon: 'mdi:instagram' },
+  { label: 'Service Foundry on Instagram', href: 'https://www.instagram.com/servicefoundry/', icon: 'mdi:instagram' },
   { label: 'Service Foundry on LinkedIn', href: 'https://www.linkedin.com/company/111829166', icon: 'mdi:linkedin' },
-  { label: 'Service Foundry on YouTube', href: 'https://www.youtube.com/@DetailProGrowth', icon: 'mdi:youtube' },
+  { label: 'Service Foundry on YouTube', href: 'https://www.youtube.com/@Service-Foundry', icon: 'mdi:youtube' },
 ];
 
 const EXPLORE_LINKS = [
@@ -24,7 +24,6 @@ const COMPANY_LINKS = [
 
 const RESOURCE_LINKS = [
   { label: 'The System', href: '/system' },
-  { label: 'Blog', href: '/blog' },
   { label: 'Apply', href: '/apply' },
 ];
 

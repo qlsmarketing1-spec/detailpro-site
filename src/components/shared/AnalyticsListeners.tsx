@@ -4,7 +4,6 @@ import { useEffect } from 'react';
 
 const TRACKED_LINKS: { match: string; event: string }[] = [
   { match: 'buy.stripe.com', event: 'purchase_intent' },
-  { match: 'detailprocrm.com/pricing', event: 'trial_intent' },
 ];
 
 function fireEvent(name: string, params?: Record<string, string>) {

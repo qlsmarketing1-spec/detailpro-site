@@ -10,6 +10,8 @@ export const metadata: Metadata = {
     'The owner-operated local service businesses Service Foundry builds alongside: Shine Squad, Reset Auto Detailing, Gallatin Shrimp Co., and Velocity Car Detailing.',
   alternates: { canonical: 'https://www.detailpro.tech/companies' },
   openGraph: {
+    type: 'website',
+    siteName: 'Service Foundry',
     title: 'Companies | Service Foundry',
     description: 'The owner-operated local service businesses Service Foundry builds alongside: Shine Squad, Reset Auto Detailing, Gallatin Shrimp Co., and Velocity Car Detailing.',
     url: 'https://www.detailpro.tech/companies',

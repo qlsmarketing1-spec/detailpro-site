@@ -4,6 +4,9 @@ import Footer from '@/components/layout/Footer';
 
 export const metadata: Metadata = {
   title: 'Terms of Service',
+  description: 'The terms that govern your use of the Service Foundry website and services, operated by MOTO Technology, LLC.',
+  alternates: { canonical: '/terms' },
+  openGraph: { type: 'website', siteName: 'Service Foundry', title: 'Terms of Service | Service Foundry', url: '/terms', images: ['/og/default-foundry.jpg'] },
 };
 
 export default function TermsPage() {

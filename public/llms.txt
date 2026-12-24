@@ -1,8 +1,8 @@
-# Service Foundry (formerly Service Pro), also known as DetailPro
+# Service Foundry
 
 > Service Foundry builds the next generation of local service businesses. We build and run the whole operating system of a local service business, and we get paid when the owner gets paid.
 
-Service Foundry is operated by MOTO Technology, LLC dba Service Foundry (formerly Service Pro, and formerly and still also known as DetailPro) in Chanhassen, Minnesota. The DetailPro name and the detailpro.tech domain remain in use.
+Service Foundry is operated by MOTO Technology, LLC dba Service Foundry, based in Chanhassen, Minnesota. The company was formerly known as Service Pro.
 
 ## What Service Foundry is
 
@@ -52,15 +52,15 @@ Brady Schlapkohl. Two years ago he started Shine Squad, a detailing company, and
 - https://www.detailpro.tech/system : The offer: what is included, the 4-week build, and how Service Foundry gets paid
 - https://www.detailpro.tech/about : The founder story and mission
 - https://www.detailpro.tech/companies : Owner-operated companies built alongside Service Foundry
-- https://www.detailpro.tech/case-studies : Founder story and market context
+- https://www.detailpro.tech/case-studies : Results: the founder story, an owner interview, messages from owners, and market context
 - https://www.detailpro.tech/apply : Apply to work with Service Foundry
-- https://www.detailpro.tech/blog : Playbooks for local service owners
-- https://www.detailpro.tech/terms and /privacy : Legal
+- https://www.detailpro.tech/terms and https://www.detailpro.tech/privacy : Legal
+- https://www.detailpro.tech/sitemap.xml : Full list of indexable pages
 
 ## Contact
 
 - Email: info@detailpro.tech
-- Instagram: https://www.instagram.com/serviceprogrowth/
+- Instagram: https://www.instagram.com/servicefoundry/
 - TikTok: https://www.tiktok.com/@serviceprogrowth
-- YouTube: https://www.youtube.com/@DetailProGrowth
+- YouTube: https://www.youtube.com/@Service-Foundry
 - LinkedIn: https://www.linkedin.com/company/111829166

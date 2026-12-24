@@ -7,6 +7,10 @@ const nextConfig = {
       { source: '/website', destination: '/', permanent: true },
       { source: '/industries/auto-detailing', destination: '/industries/car-detailing', permanent: true },
       { source: '/industries/auto-detailing/:path*', destination: '/industries/car-detailing/:path*', permanent: true },
+      // The old blog was removed on 2026-12-23 and will be rebuilt. Temporary, so browsers don't cache it:
+      // remove these two lines when the new blog ships.
+      { source: '/blog', destination: '/', permanent: false },
+      { source: '/blog/:slug*', destination: '/', permanent: false },
     ];
   },
   images: {
@@ -14,8 +18,6 @@ const nextConfig = {
     remotePatterns: [
       { protocol: 'https', hostname: 'storage.googleapis.com' },
       { protocol: 'https', hostname: 'images.unsplash.com' },
-      { protocol: 'https', hostname: 'picsum.photos' },
-      { protocol: 'https', hostname: 'images.ctfassets.net' },
     ],
   },
 };

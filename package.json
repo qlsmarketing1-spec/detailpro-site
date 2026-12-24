@@ -10,16 +10,11 @@
     "brevo:setup": "node scripts/brevo-setup.mjs"
   },
   "dependencies": {
-    "@contentful/rich-text-react-renderer": "^16.1.6",
-    "@contentful/rich-text-types": "^17.2.5",
     "@iconify/react": "^6.0.2",
-    "contentful": "^11.10.6",
     "next": "16.1.7",
     "react": "19.2.3",
     "react-dom": "19.2.3",
-    "react-markdown": "^10.1.0",
     "recharts": "^3.8.0",
-    "remark-gfm": "^4.0.1",
     "sharp": "^0.35.3"
   },
   "devDependencies": {

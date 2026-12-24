@@ -7,6 +7,8 @@ export const metadata: Metadata = {
     'Apply to build a real local service business with Service Foundry. We build the whole system in four weeks, run it after launch, and only get paid when you do. One partner per trade in each market.',
   alternates: { canonical: 'https://www.detailpro.tech/apply' },
   openGraph: {
+    type: 'website',
+    siteName: 'Service Foundry',
     title: 'Apply | Service Foundry',
     description: 'We only take owners we believe will succeed. One partner per trade in each market.',
     url: 'https://www.detailpro.tech/apply',

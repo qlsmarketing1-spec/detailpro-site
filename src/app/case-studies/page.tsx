@@ -11,6 +11,8 @@ export const metadata: Metadata = {
     'One founder, one detailing company, and a market where billions are changing hands. See what modern systems can do for a local service business.',
   alternates: { canonical: 'https://www.detailpro.tech/case-studies' },
   openGraph: {
+    type: 'website',
+    siteName: 'Service Foundry',
     title: 'Case Studies | Service Foundry',
     description:
       'One founder, one detailing company, and a market where billions are changing hands. See what modern systems can do for a local service business.',

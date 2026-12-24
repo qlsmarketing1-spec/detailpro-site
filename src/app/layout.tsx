@@ -52,13 +52,10 @@ export const metadata: Metadata = {
     'AI call answering for contractors',
     'local service business systems',
   ],
-  alternates: {
-    canonical: `${SITE_URL}/`,
-  },
   openGraph: {
     type: 'website',
     siteName: 'Service Foundry',
-    url: SITE_URL,
+    locale: 'en_US',
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
     images: [{ url: '/og/default-foundry.jpg', width: 1200, height: 630, alt: 'Service Foundry: building the next generation of local service businesses' }],
@@ -76,7 +73,7 @@ const organizationJsonLd = {
   '@type': 'Organization',
   '@id': `${SITE_URL}/#organization`,
   name: 'Service Foundry',
-  alternateName: ['Service Pro', 'ServicePro', 'DetailPro'],
+  alternateName: ['Service Pro', 'ServicePro'],
   legalName: 'MOTO Technology, LLC',
   url: SITE_URL,
   logo: `${SITE_URL}/images/logos/service-foundry-logo.webp`,
@@ -92,9 +89,9 @@ const organizationJsonLd = {
     addressCountry: 'US',
   },
   sameAs: [
-    'https://www.instagram.com/serviceprogrowth/',
+    'https://www.instagram.com/servicefoundry/',
     'https://www.tiktok.com/@serviceprogrowth',
-    'https://www.youtube.com/@DetailProGrowth',
+    'https://www.youtube.com/@Service-Foundry',
     'https://www.linkedin.com/company/111829166',
   ],
 };
@@ -104,7 +101,7 @@ const websiteJsonLd = {
   '@type': 'WebSite',
   '@id': `${SITE_URL}/#website`,
   name: 'Service Foundry',
-  alternateName: ['Service Pro', 'DetailPro'],
+  alternateName: ['Service Pro'],
   url: SITE_URL,
   publisher: { '@id': `${SITE_URL}/#organization` },
 };

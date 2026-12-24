@@ -6,7 +6,6 @@ const LINKS = [
   { label: 'The System', href: '/system' },
   { label: 'Companies', href: '/companies' },
   { label: 'Case Studies', href: '/case-studies' },
-  { label: 'Blog', href: '/blog' },
 ];
 
 export default function NotFound() {

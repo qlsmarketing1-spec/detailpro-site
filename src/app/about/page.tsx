@@ -10,6 +10,8 @@ export const metadata: Metadata = {
     'Service Foundry was started by Brady Schlapkohl, who built one of the largest detailing companies in Minneapolis within a year by applying modern systems to an old-fashioned industry.',
   alternates: { canonical: 'https://www.detailpro.tech/about' },
   openGraph: {
+    type: 'website',
+    siteName: 'Service Foundry',
     title: 'About | Service Foundry',
     description: 'Service Foundry was started by Brady Schlapkohl, who built one of the largest detailing companies in Minneapolis within a year by applying modern systems to an old-fashioned industry.',
     url: 'https://www.detailpro.tech/about',

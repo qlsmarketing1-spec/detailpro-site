@@ -4,6 +4,9 @@ import Footer from '@/components/layout/Footer';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
+  description: 'How Service Foundry (MOTO Technology, LLC) collects, uses, and protects your information.',
+  alternates: { canonical: '/privacy' },
+  openGraph: { type: 'website', siteName: 'Service Foundry', title: 'Privacy Policy | Service Foundry', url: '/privacy', images: ['/og/default-foundry.jpg'] },
 };
 
 export default function PrivacyPage() {

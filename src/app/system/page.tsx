@@ -15,6 +15,8 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   alternates: { canonical: 'https://www.detailpro.tech/system' },
   openGraph: {
+    type: 'website',
+    siteName: 'Service Foundry',
     title: 'The System | Service Foundry',
     description: DESCRIPTION,
     url: 'https://www.detailpro.tech/system',

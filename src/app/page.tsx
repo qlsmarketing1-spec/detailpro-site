@@ -18,6 +18,7 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
+  alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     siteName: 'Service Foundry',
